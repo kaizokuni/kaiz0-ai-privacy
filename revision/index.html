@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REVISION · 5 prompts — kaizo.ai</title>
+<style>
+  :root { --ink: #161412; --red: #e8352a; --amb: #ffb300; --paper: #fffdf9; --ground: #f6f2ec; --muted: #6d675f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--ink); background-color: var(--ground);
+    background-image: linear-gradient(#e6ded2 1px, transparent 1px), linear-gradient(90deg, #e6ded2 1px, transparent 1px); background-size: 28px 28px; }
+  main { max-width: 560px; margin: 0 auto; padding: 26px 16px 56px; }
+  .sig { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 20px; }
+  .sig b { color: var(--red); }
+  h1 { font-size: 32px; line-height: 1.12; margin: 18px 0 6px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 17px; line-height: 1.5; margin: 0 0 6px; }
+  .hero { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 16px 0 4px; }
+  .hero .agent { filter: drop-shadow(3px 5px 2px rgba(22,20,18,.26)); overflow: visible; }
+  .chips { display: grid; grid-template-columns: repeat(2, auto); gap: 8px; }
+  .chips span { font-weight: 800; font-size: 13px; letter-spacing: .04em; padding: 7px 10px; text-align: center; background: var(--amb); border: 2.5px solid var(--ink);
+    border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); opacity: 0; transform: translateY(12px); animation: rise .45s cubic-bezier(.2,.9,.3,1.3) forwards; }
+  .chips span:nth-child(1) { animation-delay: 0.20s; } .chips span:nth-child(2) { animation-delay: 0.38s; } .chips span:nth-child(3) { animation-delay: 0.56s; } .chips span:nth-child(4) { animation-delay: 0.74s; } .chips span:nth-child(5) { animation-delay: 0.92s; }
+  .chips span:nth-child(4) { background: var(--red); color: #fff; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .tabs { display: flex; gap: 8px; margin: 18px 0 4px; }
+  .tab { flex: 1; font-weight: 800; font-size: 14px; letter-spacing: .04em; padding: 10px 0; text-align: center; background: var(--paper); border: 3px solid var(--ink);
+    border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; color: var(--ink); }
+  .tab.on { background: var(--amb); }
+  .lang { display: none; } .lang.on { display: block; }
+  .card { background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 6px 0 var(--ink); padding: 14px 16px; margin: 16px 0;
+    opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; }
+  .card.in { opacity: 1; transform: none; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; letter-spacing: .03em; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pn { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; margin-right: 4px; }
+  .tg { font-size: 11px; font-weight: 800; letter-spacing: .05em; background: var(--amb); border: 2px solid var(--ink); border-radius: 7px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+  .sub { margin: 8px 0; font-size: 15px; line-height: 1.5; }
+  .layer { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; margin-bottom: 12px; }
+  .layer:last-child { margin-bottom: 0; }
+  .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .layer p { margin: 5px 0 0; font-size: 15px; line-height: 1.5; }
+  .why { font-weight: 800; color: var(--red); }
+  pre { white-space: pre-wrap; font-size: 14.5px; line-height: 1.5; margin: 0; background: #f3ede2; border: 1.5px dashed var(--muted); border-radius: 10px; padding: 12px; font-family: ui-monospace, Consolas, monospace; }
+  .copy { font-size: 13px; font-weight: 800; padding: 6px 12px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--amb); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; color: var(--ink); flex: none; }
+  .copy.done { background: #3ddc84; }
+  .btn { display: block; text-align: center; margin: 18px 0 8px; padding: 16px; font-weight: 800; font-size: 18px; color: #fff; background: var(--red);
+    border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 6px 0 var(--ink); text-decoration: none; transition: transform .1s, box-shadow .1s; }
+  .btn:active { transform: translate(3px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+  .plang { display: none; }
+  @media print {
+    body { background: #fff; } main { max-width: none; padding: 0; }
+    .tabs, .copy, .btn { display: none !important; }
+    .lang { display: block !important; break-before: page; } #dj { break-before: auto; }
+    .plang { display: block; font-size: 22px; letter-spacing: .06em; color: var(--red); margin: 6px 0 0; }
+    .card { opacity: 1 !important; transform: none !important; break-inside: avoid; box-shadow: 3px 4px 0 var(--ink); }
+    .chips span { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .ag, .ag * { animation: none !important; }
+  }
+  .foot { font-size: 13px; color: var(--muted); margin-top: 26px; text-align: center; }
+  
+.ag *{transform-box:fill-box}
+.ag .eyes{transform-origin:50% 50%}.ag .tassel{transform-origin:0% 0%}.ag .armR{transform-origin:0% 100%}.ag .armL{transform-origin:100% 100%}
+.ag .legL,.ag .legR{transform-origin:50% 0%}
+.m-idle .up{animation:bob 1.2s ease-in-out infinite alternate}.m-idle .eyes{animation:blink 3.2s infinite}
+.m-walk{animation:stroll 2.4s ease-in-out infinite alternate}.m-walk .legL{animation:step .5s ease-in-out infinite alternate}.m-walk .legR{animation:step .5s ease-in-out infinite alternate-reverse}.m-walk .up{animation:bob .25s ease-in-out infinite alternate}
+.m-wave .armR{animation:wave .45s ease-in-out infinite alternate}.m-wave .eyes{animation:blink 2.6s infinite}
+.m-jump{animation:jump 1.1s cubic-bezier(.3,0,.3,1) infinite}
+.m-tassel .tassel{animation:swing .9s ease-in-out infinite alternate}.m-tassel .up{animation:tilt 1.8s ease-in-out infinite alternate;transform-origin:50% 100%}
+.m-think .ball{animation:ping .6s steps(2) infinite}.m-think .eyes{animation:look 2.4s steps(1) infinite}
+@keyframes bob{to{transform:translateY(-7px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes stroll{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+@keyframes step{from{transform:translateY(0)}to{transform:translateY(-7.5px)}}
+@keyframes wave{from{transform:rotate(0deg)}to{transform:rotate(-55deg)}}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1.04,.94)}15%{transform:translateY(0) scale(1)}45%{transform:translateY(-46px) scale(.97,1.04)}75%{transform:translateY(0) scale(1)}85%{transform:translateY(0) scale(1.05,.93)}}
+@keyframes swing{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes tilt{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes ping{0%{fill:#d63a2f}50%{fill:#ffb300}}
+@keyframes look{0%{transform:translateX(0)}33%{transform:translateX(-5px)}66%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.ag,.ag *{animation:none!important}}
+  @media (prefers-reduced-motion: reduce) { .chips span { animation: none; opacity: 1; transform: none; } .card { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="sig">kaizo.<b>ai</b></div>
+  <h1>Mouraja3a b l'AI: <em>5 prompts</em></h1>
+  <p class="lead">Bla ma t3awed t9ra l-cours 3 d l-merrat. Khdamin m3a ChatGPT, Gemini w ay AI, fabor.</p>
+
+  <div class="hero">
+    <svg class="agent" width="92" height="130" viewBox="0 0 120 170" aria-hidden="true"><g class="m-wave"><g class="m-idle"><g class="ag " shape-rendering="crispEdges"><g class="legL"><rect x="30" y="125" width="15.4" height="7.9" fill="#4561d9"/><rect x="30" y="125" width="15" height="7.5" fill="#000" fill-opacity="0.2"/><rect x="30" y="132.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="30" y="132.5" width="15" height="7.5" fill="#000" fill-opacity="0.2"/><rect x="22.5" y="140" width="22.9" height="7.9" fill="#f2b632"/><rect x="7.5" y="147.5" width="37.9" height="7.9" fill="#f2b632"/><rect x="0" y="155" width="37.9" height="7.9" fill="#f2b632"/><rect x="37.5" y="155" width="7.9" height="7.9" fill="#c98a12"/><rect x="7.5" y="162.5" width="30.4" height="7.9" fill="#c98a12"/></g><g class="legR"><rect x="75" y="125" width="15.4" height="7.9" fill="#4561d9"/><rect x="75" y="125" width="15" height="7.5" fill="#000" fill-opacity="0.2"/><rect x="75" y="132.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="75" y="132.5" width="15" height="7.5" fill="#000" fill-opacity="0.2"/><rect x="75" y="140" width="22.9" height="7.9" fill="#f2b632"/><rect x="75" y="147.5" width="37.9" height="7.9" fill="#f2b632"/><rect x="75" y="155" width="7.9" height="7.9" fill="#c98a12"/><rect x="82.5" y="155" width="37.9" height="7.9" fill="#f2b632"/><rect x="82.5" y="162.5" width="30.4" height="7.9" fill="#c98a12"/></g><g class="up"><g class="body"><rect x="15" y="50" width="90.4" height="7.9" fill="#4561d9"/><rect x="15" y="50" width="90" height="7.5" fill="#fff" fill-opacity="0.28"/><rect x="15" y="57.5" width="90.4" height="7.9" fill="#4561d9"/><rect x="15" y="65" width="15.4" height="7.9" fill="#4561d9"/><rect x="52.5" y="65" width="15.4" height="7.9" fill="#4561d9"/><rect x="90" y="65" width="15.4" height="7.9" fill="#4561d9"/><rect x="15" y="72.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="52.5" y="72.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="90" y="72.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="15" y="80" width="15.4" height="7.9" fill="#4561d9"/><rect x="52.5" y="80" width="15.4" height="7.9" fill="#4561d9"/><rect x="90" y="80" width="15.4" height="7.9" fill="#4561d9"/><rect x="15" y="87.5" width="7.9" height="7.9" fill="#4561d9"/><rect x="22.5" y="87.5" width="7.9" height="7.9" fill="#4561d9"/><rect x="30" y="87.5" width="60.4" height="7.9" fill="#4561d9"/><rect x="90" y="87.5" width="7.9" height="7.9" fill="#4561d9"/><rect x="97.5" y="87.5" width="7.9" height="7.9" fill="#4561d9"/><rect x="15" y="95" width="90.4" height="7.9" fill="#4561d9"/><rect x="15" y="102.5" width="90.4" height="7.9" fill="#4561d9"/><rect x="15" y="110" width="90.4" height="7.9" fill="#4561d9"/><rect x="15" y="110" width="90" height="7.5" fill="#000" fill-opacity="0.2"/><rect x="30" y="117.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="30" y="117.5" width="15" height="7.5" fill="#000" fill-opacity="0.2"/><rect x="75" y="117.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="75" y="117.5" width="15" height="7.5" fill="#000" fill-opacity="0.2"/></g><g class="armL"><rect x="0" y="87.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="0" y="95" width="15.4" height="7.9" fill="#4561d9"/></g><g class="armR"><rect x="105" y="87.5" width="15.4" height="7.9" fill="#4561d9"/><rect x="105" y="95" width="15.4" height="7.9" fill="#4561d9"/></g><g class="eyes"><rect x="30" y="65" width="22.9" height="7.9" fill="#ffffff"/><rect x="67.5" y="65" width="22.9" height="7.9" fill="#ffffff"/><rect x="30" y="72.5" width="7.9" height="7.9" fill="#ffffff"/><rect x="37.5" y="72.5" width="7.9" height="7.9" fill="#161412"/><rect x="45" y="72.5" width="7.9" height="7.9" fill="#ffffff"/><rect x="67.5" y="72.5" width="7.9" height="7.9" fill="#ffffff"/><rect x="75" y="72.5" width="7.9" height="7.9" fill="#161412"/><rect x="82.5" y="72.5" width="7.9" height="7.9" fill="#ffffff"/><rect x="30" y="80" width="7.9" height="7.9" fill="#ffffff"/><rect x="37.5" y="80" width="7.9" height="7.9" fill="#161412"/><rect x="45" y="80" width="7.9" height="7.9" fill="#ffffff"/><rect x="67.5" y="80" width="7.9" height="7.9" fill="#ffffff"/><rect x="75" y="80" width="7.9" height="7.9" fill="#161412"/><rect x="82.5" y="80" width="7.9" height="7.9" fill="#ffffff"/></g><g class="fez"><rect x="37.5" y="12.5" width="45.4" height="7.9" fill="#d63a2f"/><rect x="37.5" y="20" width="45.4" height="7.9" fill="#d63a2f"/><rect x="30" y="27.5" width="60.4" height="7.9" fill="#d63a2f"/><rect x="30" y="35" width="60.4" height="7.9" fill="#d63a2f"/><rect x="30" y="42.5" width="60.4" height="7.9" fill="#9e2219"/></g><g class="tassel"><rect x="60" y="5" width="22.9" height="7.9" fill="#161412"/><rect x="82.5" y="12.5" width="7.9" height="7.9" fill="#161412"/><rect x="90" y="20" width="7.9" height="7.9" fill="#161412"/><rect x="90" y="27.5" width="15.4" height="7.9" fill="#161412"/><rect x="90" y="35" width="15.4" height="7.9" fill="#161412"/><rect x="90" y="42.5" width="15.4" height="7.9" fill="#161412"/></g></g></g></g></g></svg>
+    <div class="chips" aria-label="les 5 prompts"><span>SUJETS</span><span>PLANNING</span><span>FEYNMAN</span><span>CORRECTION</span><span>MÉMO</span></div>
+  </div>
+
+  <a class="btn" href="kaiz0-REVISION-guide.pdf">📄 Telecharger le PDF (darija · English · français)</a>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-l="dj">DARIJA</button><button class="tab" data-l="en">ENGLISH</button><button class="tab" data-l="fr">FRANÇAIS</button>
+  </div>
+
+  <section class="lang on" id="dj">
+    <h3 class="plang">DARIJA</h3>
+    <div class="card"><h2>KIFACH</h2>
+      <div class="layer"><span class="n">1</span><p>7el ChatGPT wla Gemini (fabor).</p></div>
+      <div class="layer"><span class="n">2</span><p>Sifet tswira wla PDF dyal l-cours (wla les examens).</p></div>
+      <div class="layer"><span class="n">3</span><p>Copy l-prompt, beddel li bin [ ], w sifet.</p></div>
+    </div>
+    <div class="card"><h2><span><span class="pn">1</span> Chno kay3awed ytle3 <span class="tg">SUJETS</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">Chno dir:</span> Sifet lih les examens dyal 3 tal 5 snin li fato.</p>
+<pre>Hado homa les examens dyal les années li fato. Sennef les questions 3la 7sab l-chapitre w 9ol lia achmen chapitres kaytle3o ktar. 3tamed ghir 3la had les sujets, ma t-khmmench.</pre>
+      <p class="sub"><span class="why">Chno katakhod:</span> Les chapitres mn l-ktar l l-9ell: bda bihom.</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Plan dyal l-mouraja3a <span class="tg">PLANNING</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">Chno dir:</span> 9ol lih ch7al b9a lik d l-iyam.</p>
+<pre>3ndi [X] iyam 9bel l-exam w hado homa les chapitres: [lista]. Dir lia planning nhar b nhar, 2 sa3at f nhar, m3a nharat dyal rappel bach n3awed nchouf chno 9rit. Bda b les chapitres l-mohimmin.</pre>
+      <p class="sub"><span class="why">Chno katakhod:</span> Jedwel nhar b nhar, fih nharat dyal t-tekrar.</p></div>
+    <div class="card"><h2><span><span class="pn">3</span> Nta li katchre7 <span class="tg">FEYNMAN</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">Chno dir:</span> Nta katchre7, w l-AI kayl9a fin ma fhemtich.</p>
+<pre>Ghadi nchre7 lik [chapitre] b klami, b7al l chi derri 3ndo 12 3am. Ma tchre7 walo 9bel. Mn ba3d 9ol lia chno ghalat, chno na9es, w sowelni 3 d les questions 3la l-blayes li ma wad7inch.</pre>
+      <p class="sub"><span class="why">Chno katakhod:</span> Kat3ref bdabt chno mazal ma fhemtih.</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> S77e7 lia l-wer9a (l-a9wa) <span class="tg">CORRECTION</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">Chno dir:</span> Sawer l-jawab dyalek b khet idek.</p>
+<pre>Hada l-jawab dyali 3la had s-sou2al: [question]. S77e7o b7al chi prof 9a7a: no9ta 3la 20, barème point par point, fin kantelf n-n9at, w mn ba3d l-jawab n-namoudaji.</pre>
+      <p class="sub"><span class="why">Chno katakhod:</span> N-no9ta + fin kaytdi3o lik n-n9at.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> 7ila bach t7fed <span class="tg">MÉMO</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">Chno dir:</span> L t-tawarikh, les formules w les listes twal.</p>
+<pre>3awenni n7fed [lista]. Ikhtare3 jomla d7ak, kol kelma fiha katbda b l-7arf l-lowel dyal kol 7aja f l-lista.</pre>
+      <p class="sub"><span class="why">Chno katakhod:</span> Jomla d7ak katb9a f rasek.</p></div>
+    <div class="card"><h2>RD LBAL</h2>
+      <p class="sub">• L-AI y9der yghlet: 9aren dima m3a l-cours dyalek.</p>
+      <p class="sub">• 3lach katkhdem: li kaykhtabar rasso kaytfekker ktar mn li kay3awed y9ra (Roediger &amp; Karpicke, 2006).</p>
+    </div>
+  </section>
+
+  <section class="lang" id="en">
+    <h3 class="plang">ENGLISH</h3>
+    <div class="card"><h2>HOW</h2>
+      <div class="layer"><span class="n">1</span><p>Open ChatGPT or Gemini (free).</p></div>
+      <div class="layer"><span class="n">2</span><p>Send a photo or PDF of your course (or the past exams).</p></div>
+      <div class="layer"><span class="n">3</span><p>Copy the prompt, fill in what is between [ ], and send.</p></div>
+    </div>
+    <div class="card"><h2><span><span class="pn">1</span> What keeps coming up <span class="tg">SUJETS</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">What to do:</span> Send it the exams from the last 3 to 5 years.</p>
+<pre>Here are the exams from previous years. Sort the questions by chapter and tell me which chapters come up most often. Use only these exams, do not guess.</pre>
+      <p class="sub"><span class="why">What you get:</span> The chapters from most to least frequent: start with those.</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Your revision plan <span class="tg">PLANNING</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">What to do:</span> Tell it how many days you have left.</p>
+<pre>I have [X] days before the exam and these chapters: [list]. Make me a day-by-day plan, 2 hours a day, with review days to go back over what I have already covered. Most important chapters first.</pre>
+      <p class="sub"><span class="why">What you get:</span> A day-by-day schedule with review days built in.</p></div>
+    <div class="card"><h2><span><span class="pn">3</span> You explain it <span class="tg">FEYNMAN</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">What to do:</span> You explain, and the AI finds where you did not understand.</p>
+<pre>I am going to explain [chapter] to you in my own words, as if to a 12-year-old. Do not explain anything first. Then tell me what is wrong, what is missing, and ask me 3 questions about the unclear parts.</pre>
+      <p class="sub"><span class="why">What you get:</span> You know exactly what you still have not understood.</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> Grade my paper (the strongest) <span class="tg">CORRECTION</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">What to do:</span> Take a photo of your handwritten answer.</p>
+<pre>Here is my answer to this question: [question]. Grade it like a strict teacher: a mark out of 20, the marking scheme point by point, where I lose points, then the model answer.</pre>
+      <p class="sub"><span class="why">What you get:</span> Your grade + where you lose points.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> A trick to memorise <span class="tg">MÉMO</span></span> <button class="copy">Copy</button></h2>
+      <p class="sub"><span class="why">What to do:</span> For dates, formulas and long lists.</p>
+<pre>Help me memorise [list]. Make up a funny sentence where each word starts with the first letter of each item.</pre>
+      <p class="sub"><span class="why">What you get:</span> A funny sentence that sticks in your head.</p></div>
+    <div class="card"><h2>GOOD TO KNOW</h2>
+      <p class="sub">• AI can make mistakes: always check against your course.</p>
+      <p class="sub">• Why it works: students who test themselves remember more than those who re-read (Roediger &amp; Karpicke, 2006).</p>
+    </div>
+  </section>
+
+  <section class="lang" id="fr">
+    <h3 class="plang">FRANÇAIS</h3>
+    <div class="card"><h2>COMMENT</h2>
+      <div class="layer"><span class="n">1</span><p>Ouvre ChatGPT ou Gemini (gratuit).</p></div>
+      <div class="layer"><span class="n">2</span><p>Envoie une photo ou un PDF de ton cours (ou les anciens examens).</p></div>
+      <div class="layer"><span class="n">3</span><p>Copie le prompt, remplis ce qui est entre [ ], et envoie.</p></div>
+    </div>
+    <div class="card"><h2><span><span class="pn">1</span> Ce qui revient <span class="tg">SUJETS</span></span> <button class="copy">Copier</button></h2>
+      <p class="sub"><span class="why">Quoi faire:</span> Envoie-lui les examens des 3 à 5 dernières années.</p>
+<pre>Voici les examens des années précédentes. Classe les questions par chapitre et dis-moi quels chapitres tombent le plus souvent. Base-toi uniquement sur ces sujets, ne devine pas.</pre>
+      <p class="sub"><span class="why">Ce que tu obtiens:</span> Les chapitres du plus fréquent au moins fréquent : commence par eux.</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Ton plan de révision <span class="tg">PLANNING</span></span> <button class="copy">Copier</button></h2>
+      <p class="sub"><span class="why">Quoi faire:</span> Dis-lui combien de jours il te reste.</p>
+<pre>J'ai [X] jours avant l'examen et ces chapitres : [liste]. Fais-moi un planning jour par jour, 2 h par jour, avec des jours de rappel pour revoir ce que j'ai déjà vu. Les chapitres les plus importants d'abord.</pre>
+      <p class="sub"><span class="why">Ce que tu obtiens:</span> Un planning jour par jour, avec des jours de rappel.</p></div>
+    <div class="card"><h2><span><span class="pn">3</span> C'est toi qui expliques <span class="tg">FEYNMAN</span></span> <button class="copy">Copier</button></h2>
+      <p class="sub"><span class="why">Quoi faire:</span> Tu expliques, et l'AI trouve où tu n'as pas compris.</p>
+<pre>Je vais t'expliquer [chapitre] avec mes mots, comme à un enfant de 12 ans. N'explique rien avant. Ensuite dis-moi ce qui est faux, ce qui manque, et pose-moi 3 questions sur les parties floues.</pre>
+      <p class="sub"><span class="why">Ce que tu obtiens:</span> Tu sais exactement ce que tu n'as pas encore compris.</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> Corrige ma copie (le plus fort) <span class="tg">CORRECTION</span></span> <button class="copy">Copier</button></h2>
+      <p class="sub"><span class="why">Quoi faire:</span> Prends en photo ta réponse écrite à la main.</p>
+<pre>Voici ma réponse à cette question : [question]. Corrige-la comme un professeur sévère : note sur 20, barème point par point, où je perds des points, puis la réponse modèle.</pre>
+      <p class="sub"><span class="why">Ce que tu obtiens:</span> Ta note + où tu perds des points.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> Une astuce pour retenir <span class="tg">MÉMO</span></span> <button class="copy">Copier</button></h2>
+      <p class="sub"><span class="why">Quoi faire:</span> Pour les dates, les formules et les longues listes.</p>
+<pre>Aide-moi à mémoriser [liste]. Invente une phrase drôle dont chaque mot commence par la première lettre de chaque élément.</pre>
+      <p class="sub"><span class="why">Ce que tu obtiens:</span> Une phrase drôle qui reste dans ta tête.</p></div>
+    <div class="card"><h2>À SAVOIR</h2>
+      <p class="sub">• L'AI peut se tromper : compare toujours avec ton cours.</p>
+      <p class="sub">• Pourquoi ça marche : les élèves qui se testent retiennent plus que ceux qui relisent (Roediger &amp; Karpicke, 2006).</p>
+    </div>
+  </section>
+
+  <p class="foot">kaizo.ai · l'AI b darija</p>
+</main>
+<script>
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === t));
+    document.querySelectorAll('.lang').forEach((s) => s.classList.toggle('on', s.id === t.dataset.l));
+    document.querySelectorAll('.lang.on .card').forEach((c) => c.classList.add('in'));
+  }));
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 }) : null;
+  document.querySelectorAll('.card').forEach((c) => io ? io.observe(c) : c.classList.add('in'));
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+    const pre = b.closest('.card').querySelector('pre'), txt = pre.innerText;
+    try { await navigator.clipboard.writeText(txt); } catch (e) { const r = document.createRange(); r.selectNode(pre); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+    const old = b.textContent; b.textContent = '✓'; b.classList.add('done'); setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 1400);
+  }));
+</script>
+</body>
+</html>
