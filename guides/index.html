@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ga3 les guides — kaizo.ai</title>
+<style>
+  :root { --ink: #161412; --red: #e8352a; --amb: #ffb300; --paper: #fffdf9; --ground: #f6f2ec; --muted: #6d675f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--ink); background-color: var(--ground);
+    background-image: linear-gradient(#e6ded2 1px, transparent 1px), linear-gradient(90deg, #e6ded2 1px, transparent 1px); background-size: 28px 28px; }
+  main { max-width: 560px; margin: 0 auto; padding: 26px 16px 56px; }
+  .sig { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 20px; }
+  .sig b { color: var(--red); }
+  h1 { font-size: 32px; line-height: 1.12; margin: 18px 0 6px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 17px; line-height: 1.5; margin: 0 0 18px; }
+  .g { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px;
+    box-shadow: 5px 6px 0 var(--ink); padding: 14px 16px; margin: 0 0 16px; color: var(--ink); text-decoration: none; transition: transform .1s, box-shadow .1s; }
+  a.g:active { transform: translate(3px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+  .kw { grid-row: span 2; font-weight: 800; font-size: 13px; letter-spacing: .04em; padding: 7px 10px; background: var(--amb); border: 2.5px solid var(--ink); border-radius: 10px; }
+  .g b { font-size: 17px; line-height: 1.25; }
+  .g span:last-child { font-size: 14px; color: var(--muted); }
+  .gta { display: block; }
+  .gta .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  pre { white-space: pre-wrap; font-size: 14px; line-height: 1.5; margin: 0; background: #f3ede2; border: 1.5px dashed var(--muted); border-radius: 10px; padding: 12px; font-family: ui-monospace, Consolas, monospace; }
+  .copy { font-size: 13px; font-weight: 800; padding: 6px 12px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--amb); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; color: var(--ink); }
+  .copy.done { background: #3ddc84; }
+  footer { font-size: 13px; color: var(--muted); text-align: center; margin-top: 24px; }
+</style></head>
+<body><main>
+  <div class="sig">kaizo<b>.</b>ai</div>
+  <h1>Ga3 les guides, <em>fabor</em></h1>
+  <p class="lead">Kteb l-mot f les commentaires? Hna kayn kolchi. Darija, English, français + PDF.</p>
+
+  <a class="g" href="../sites/"><span class="kw">SITES</span><b>8 sites dyal l'AI fabor</b><span>Les liens + chno kaydir kol wa7ed</span></a>
+  <a class="g" href="../revision/"><span class="kw">REVISION</span><b>Mouraja3a b l'AI: 5 prompts</b><span>Bla ma t3awed t9ra l-cours + PDF</span></a>
+  <div class="g gta"><div class="top"><span class="kw">GTA</span><button class="copy" type="button">Copy</button></div>
+    <p style="margin:0 0 10px;font-size:15px">7et tswira dyalk f Gemini, w colli had l-prompt:</p>
+    <pre id="gta">Recreate this photo as Grand Theft Auto VI key art. Keep the same person (face, hair, body, pose, outfit), the same framing and the same background. Style: hand-painted digital illustration, bold clean outlines, cel shading, rich detail. Colour: the GTA VI look, the whole scene bathed in warm purple-lavender and orange sunset light, deep purple shadows, palm-tree shadows on the walls, glowing highlights. No added text, logo or watermark. Portrait format.</pre></div>
+  <a class="g" href="../sms/"><span class="kw">SMS</span><b>SMS l-mzowrin: 7 3alamat</b><span>W chno tdir ila deja clickiti + PDF</span></a>
+  <a class="g" href="../prompt/"><span class="kw">PROMPT</span><b>6 7wayj l prompt</b><span>Template + 2 exemples + PDF</span></a>
+  <a class="g" href="../pyramide/"><span class="kw">PYRAMIDE</span><b>La pyramide dyal prompt</b><span>Ga3 les templates + PDF</span></a>
+  <a class="g" href="../exam/"><span class="kw">EXAM</span><b>L'exam ghedda?</b><span>5 khatawat + 4 prompts (Gemini) + PDF</span></a>
+  <a class="g" href="../google/"><span class="kw">GOOGLE</span><b>10 tools AI dyal Google</b><span>Kifach tbda f kol wa7ed</span></a>
+  <a class="g" href="../photo/"><span class="kw">PHOTO</span><b>Photo produit b7al studio</b><span>4 prompts + 1 bonus (Gemini)</span></a>
+  <a class="g" href="../guide/"><span class="kw">STAGE</span><b>Stage wla khedma b Claude</b><span>Les 3 prompts + les étapes</span></a>
+
+  <footer>@kaiz0.ai</footer>
+</main>
+<script>
+  const b = document.querySelector('.copy');
+  b.addEventListener('click', async () => {
+    const t = document.getElementById('gta').textContent;
+    try { await navigator.clipboard.writeText(t); } catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('gta')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+    b.textContent = 'Copied ✅'; b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+  });
+</script>
+</body></html>
