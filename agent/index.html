@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENT · AI agent dyalek f WhatsApp — kaizo.ai</title>
+<style>
+  :root { --ink: #161412; --red: #e8352a; --amb: #ffb300; --paper: #fffdf9; --ground: #f6f2ec; --muted: #6d675f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--ink); background-color: var(--ground);
+    background-image: linear-gradient(#e6ded2 1px, transparent 1px), linear-gradient(90deg, #e6ded2 1px, transparent 1px); background-size: 28px 28px; }
+  main { max-width: 560px; margin: 0 auto; padding: 26px 16px 56px; }
+  .sig { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 20px; }
+  .sig b { color: var(--red); }
+  h1 { font-size: 32px; line-height: 1.12; margin: 18px 0 6px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 17px; line-height: 1.5; margin: 0 0 6px; }
+  .hero { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 16px 0 4px; }
+  .hero .agent { filter: drop-shadow(3px 5px 2px rgba(22,20,18,.26)); overflow: visible; }
+  .chips { display: grid; grid-template-columns: repeat(2, auto); gap: 8px; }
+  .chips span { font-weight: 800; font-size: 13px; letter-spacing: .04em; padding: 7px 10px; text-align: center; background: var(--amb); border: 2.5px solid var(--ink);
+    border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); opacity: 0; transform: translateY(12px); animation: rise .45s cubic-bezier(.2,.9,.3,1.3) forwards; }
+  .chips span:nth-child(1) { animation-delay: 0.20s; } .chips span:nth-child(2) { animation-delay: 0.38s; } .chips span:nth-child(3) { animation-delay: 0.56s; } .chips span:nth-child(4) { animation-delay: 0.74s; } .chips span:nth-child(5) { animation-delay: 0.92s; }
+  .chips span:nth-child(4) { background: var(--red); color: #fff; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .tabs { display: flex; gap: 8px; margin: 18px 0 4px; }
+  .tab { flex: 1; font-weight: 800; font-size: 14px; letter-spacing: .04em; padding: 10px 0; text-align: center; background: var(--paper); border: 3px solid var(--ink);
+    border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; color: var(--ink); }
+  .tab.on { background: var(--amb); }
+  .lang { display: none; } .lang.on { display: block; }
+  .card { background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 6px 0 var(--ink); padding: 14px 16px; margin: 16px 0;
+    opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; }
+  .card.in { opacity: 1; transform: none; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; letter-spacing: .03em; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pn { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; margin-right: 4px; }
+  .tg { font-size: 11px; font-weight: 800; letter-spacing: .05em; background: var(--amb); border: 2px solid var(--ink); border-radius: 7px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+  .sub { margin: 8px 0; font-size: 15px; line-height: 1.5; }
+  .layer { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; margin-bottom: 12px; }
+  .layer:last-child { margin-bottom: 0; }
+  .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .layer p { margin: 5px 0 0; font-size: 15px; line-height: 1.5; }
+  .why { font-weight: 800; color: var(--red); }
+  pre { white-space: pre-wrap; font-size: 14.5px; line-height: 1.5; margin: 0; background: #f3ede2; border: 1.5px dashed var(--muted); border-radius: 10px; padding: 12px; font-family: ui-monospace, Consolas, monospace; }
+  .copy { font-size: 13px; font-weight: 800; padding: 6px 12px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--amb); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; color: var(--ink); flex: none; }
+  .copy.done { background: #3ddc84; }
+  .btn { display: block; text-align: center; margin: 18px 0 8px; padding: 16px; font-weight: 800; font-size: 18px; color: #fff; background: var(--red);
+    border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 6px 0 var(--ink); text-decoration: none; transition: transform .1s, box-shadow .1s; }
+  .btn:active { transform: translate(3px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+  .plang { display: none; }
+  @media print {
+    body { background: #fff; } main { max-width: none; padding: 0; }
+    .tabs, .copy, .btn { display: none !important; }
+    .lang { display: block !important; break-before: page; } #dj { break-before: auto; }
+    .plang { display: block; font-size: 22px; letter-spacing: .06em; color: var(--red); margin: 6px 0 0; }
+    .card { opacity: 1 !important; transform: none !important; break-inside: avoid; box-shadow: 3px 4px 0 var(--ink); }
+    .chips span { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .ag, .ag * { animation: none !important; }
+  }
+  .foot { font-size: 13px; color: var(--muted); margin-top: 26px; text-align: center; }
+  
+.ag *{transform-box:fill-box}
+.ag .eyes{transform-origin:50% 50%}.ag .tassel{transform-origin:0% 0%}.ag .armR{transform-origin:0% 100%}.ag .armL{transform-origin:100% 100%}
+.ag .legL,.ag .legR{transform-origin:50% 0%}
+.m-idle .up{animation:bob 1.2s ease-in-out infinite alternate}.m-idle .eyes{animation:blink 3.2s infinite}
+.m-walk{animation:stroll 2.4s ease-in-out infinite alternate}.m-walk .legL{animation:step .5s ease-in-out infinite alternate}.m-walk .legR{animation:step .5s ease-in-out infinite alternate-reverse}.m-walk .up{animation:bob .25s ease-in-out infinite alternate}
+.m-wave .armR{animation:wave .45s ease-in-out infinite alternate}.m-wave .eyes{animation:blink 2.6s infinite}
+.m-jump{animation:jump 1.1s cubic-bezier(.3,0,.3,1) infinite}
+.m-tassel .tassel{animation:swing .9s ease-in-out infinite alternate}.m-tassel .up{animation:tilt 1.8s ease-in-out infinite alternate;transform-origin:50% 100%}
+.m-think .ball{animation:ping .6s steps(2) infinite}.m-think .eyes{animation:look 2.4s steps(1) infinite}
+@keyframes bob{to{transform:translateY(-7px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes stroll{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+@keyframes step{from{transform:translateY(0)}to{transform:translateY(-7.5px)}}
+@keyframes wave{from{transform:rotate(0deg)}to{transform:rotate(-55deg)}}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1.04,.94)}15%{transform:translateY(0) scale(1)}45%{transform:translateY(-46px) scale(.97,1.04)}75%{transform:translateY(0) scale(1)}85%{transform:translateY(0) scale(1.05,.93)}}
+@keyframes swing{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes tilt{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes ping{0%{fill:#d63a2f}50%{fill:#ffb300}}
+@keyframes look{0%{transform:translateX(0)}33%{transform:translateX(-5px)}66%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.ag,.ag *{animation:none!important}}
+  @media (prefers-reduced-motion: reduce) { .chips span { animation: none; opacity: 1; transform: none; } .card { opacity: 1; transform: none; transition: none; } }
+  .cmd { margin: 10px 0; }
+  .cmd .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; min-height: 30px; }
+  .cmd .os { font-weight: 800; font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+  pre { overflow-wrap: anywhere; word-break: break-word; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: #f3ede2; border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+  .sub a { color: var(--red); overflow-wrap: anywhere; }
+</style>
+</head><body><main>
+  <div class="sig">kaizo.<b>ai</b></div>
+  <h1>Awel <em>AI agent</em> dyalek f WhatsApp</h1>
+  <p class="lead">Claude Code + plugin dyal WhatsApp. Katsifet message mn t-telifoun, Claude kaykhdem f l-PC dyalek w kayjawbek f WhatsApp.</p>
+  <a class="btn" href="kaiz0-AGENT-guide.pdf">📄 Télécharger le PDF (darija · English · français)</a>
+  <div class="tabs" role="tablist"><button class="tab on" data-l="dj">DARIJA</button><button class="tab" data-l="en">ENGLISH</button><button class="tab" data-l="fr">FRANÇAIS</button></div>
+  <section class="lang on" id="dj"><h3 class="plang">DARIJA</h3>
+    <div class="card"><h2>LI KHASSEK</h2>
+      <div class="layer"><span class="n">1</span><p>PC (Windows wla Mac) kayb9a mch3oul, w l-terminal m7loul.</p></div>
+      <div class="layer"><span class="n">2</span><p>Claude Pro: 20$ f ch-chher (17$ f ch-chher f l-plan dyal l-3am). L-plan fabor ma fihch Claude Code.</p></div>
+      <div class="layer"><span class="n">3</span><p>Nmra WhatsApp tania, machi n-nmra l-asliya dyalek. SIM tania b WhatsApp Business kat-khdem.</p></div>
+    </div>
+    <div class="card"><h2><span><span class="pn">1</span> Installi Claude Code <span class="tg">INSTALL</span></span></h2>
+      <p class="sub">7el PowerShell (Windows) wla Terminal (Mac) w lse9:</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copy</button></div>
+<pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copy</button></div>
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+      <p class="sub">Mn ba3d kteb <code>claude</code> w dkhel b compte Claude dyalek.</p>
+      <p class="sub">Installi Bun tani, 7it l-plugin khasso. Mn ba3d sed l-terminal w 7elo men jdid:</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copy</button></div>
+<pre>powershell -c "irm bun.sh/install.ps1|iex"</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copy</button></div>
+<pre>curl -fsSL https://bun.com/install | bash</pre></div>
+      <p class="sub"><span class="why">Nasi7a:</span> f Windows, Claude Code kay-nsa7 t-installi Git for Windows (git-scm.com).</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Zid plugin dyal WhatsApp <span class="tg">PLUGIN</span></span></h2>
+      <p class="sub">F nafs l-terminal, lse9 had joj:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude plugin marketplace add Rich627/whatsapp-claude-plugin</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude plugin install whatsapp-channel@whatsapp-claude-plugin</pre></div>
+      <p class="sub"><span class="why">Ntabeh:</span> had l-plugin dyal l-community, machi dyal Anthropic wla Meta. L-code dyalo: <a href="https://github.com/Rich627/whatsapp-claude-plugin" target="_blank" rel="noopener">https://github.com/Rich627/whatsapp-claude-plugin</a></p></div>
+    <div class="card"><h2><span><span class="pn">3</span> 7ett n-nmra t-tania <span class="tg">NUMÉRO</span></span></h2>
+      <p class="sub">F l-terminal, wa7da mor wa7da:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/whatsapp-channel:configure 2126XXXXXXXX</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/exit</pre></div>
+      <p class="sub"><span class="why">Ntabeh:</span> kteb n-nmra t-tania b l-indicatif, bla + w bla 0. Mital: 06… katwelli 2126…</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> Ch3lo w rbet WhatsApp <span class="tg">WHATSAPP</span></span></h2>
+      <p class="sub">Mn daba, dima ch3el Claude hakka:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude --dangerously-load-development-channels plugin:whatsapp-channel@whatsapp-claude-plugin</pre></div>
+      <p class="sub">Ghadi yban lik ta7dir dyal development: 9belo. Mn ba3d Claude kay3tik code.</p>
+      <p class="sub">F t-telifoun dyal n-nmra t-tania: WhatsApp → Appareils connectés → Connecter un appareil → b n-nmra (machi QR) → dkhel l-code.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> Zid nmertek <span class="tg">SÉCURITÉ</span></span></h2>
+      <p class="sub">Lse9:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/whatsapp-channel:access policy pairing</pre></div>
+      <p class="sub">Mn nmertek l-asliya, sifet ay message l n-nmra t-tania. Ghayjik code dyal 6 7rouf. Lse9o hna:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/whatsapp-channel:access pair &lt;code&gt;</pre></div>
+      <p class="sub"><span class="why">N-natija:</span> kayrje3 b wa7do l allowlist: ma kayjaweb 7ta wa7ed mn ghirek.</p></div>
+    <div class="card"><h2><span><span class="pn">6</span> L-idn ywslek f t-telifoun <span class="tg">PERMISSIONS</span></span></h2>
+      <p class="sub">Claude kaywrik l-id dyal nmertek (fih @). Lse9o hna:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/whatsapp-channel:access set owner &lt;id&gt;</pre></div>
+      <p class="sub">9bel ma ydir chi 7aja, Claude kaysewlek f WhatsApp. Jaweb b yes wla no, w zid l-code dyal 5 7rouf li f l-message dyalo (mital: yes abcde).</p>
+      <p class="sub"><span class="why">3lach:</span> bla hadi, s-su2alat kaymchiw l chat dyal n-nmra t-tania, fin 7ta wa7ed ma kaychoufhom, w Claude kayb9a ytsenna.</p></div>
+    <div class="card"><h2>KOL NHAR</h2><p class="sub">• 7el l-terminal, lance l-commande dyal l-étape 4, w khelli l-fenêtre m7loula.</p><p class="sub">• Sifet message l n-nmra t-tania mn t-telifoun dyalek. Claude kaykhdem f l-PC w kayjawbek f WhatsApp.</p><p class="sub">• F l-merra l-oula, y9der Claude ysewlek f l-PC wach ykhdem b l-outil dyal r-rad f WhatsApp: 9bel.</p></div>
+    <div class="card"><h2>3 7WAYEJ MA NKHEBBIHOMCH 3LIK</h2>
+      <div class="layer"><span class="n">1</span><p>WhatsApp y9der ydir ban l n-nmra, 7it r-rabt machi rasmi. 3la dakchi kankhdmo b nmra tania.</p></div>
+      <div class="layer"><span class="n">2</span><p>L-plugin machi dyal Anthropic wla Meta. 9ra l-code dyalo, wla khelli Claude y9rah lik, 9bel ma tinstallih.</p></div>
+      <div class="layer"><span class="n">3</span><p>3omrek ma tzid <code>--dangerously-skip-permissions</code>. Khelli Claude ysewlek 9bel ma ydir ay 7aja.</p></div>
+    </div>
+    <p class="foot">Had d-dalil machi dyal Anthropic wla Meta. L-khatawat mn docs dyal l-plugin rasso (26/11/2026).</p>
+  </section>
+  <section class="lang" id="en"><h3 class="plang">ENGLISH</h3>
+    <div class="card"><h2>WHAT YOU NEED</h2>
+      <div class="layer"><span class="n">1</span><p>A PC (Windows or Mac) that stays on, with the terminal open.</p></div>
+      <div class="layer"><span class="n">2</span><p>Claude Pro: $20/month ($17/month on the yearly plan). The free plan doesn’t include Claude Code.</p></div>
+      <div class="layer"><span class="n">3</span><p>A second WhatsApp number, not your main one. A second SIM with WhatsApp Business works.</p></div>
+    </div>
+    <div class="card"><h2><span><span class="pn">1</span> Install Claude Code <span class="tg">INSTALL</span></span></h2>
+      <p class="sub">Open PowerShell (Windows) or Terminal (Mac) and paste:</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copy</button></div>
+<pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copy</button></div>
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+      <p class="sub">Then type <code>claude</code> and log in with your Claude account.</p>
+      <p class="sub">Install Bun too, because the plugin needs it. Then close and reopen the terminal:</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copy</button></div>
+<pre>powershell -c "irm bun.sh/install.ps1|iex"</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copy</button></div>
+<pre>curl -fsSL https://bun.com/install | bash</pre></div>
+      <p class="sub"><span class="why">Tip:</span> on Windows, Claude Code recommends installing Git for Windows (git-scm.com).</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Add the WhatsApp plugin <span class="tg">PLUGIN</span></span></h2>
+      <p class="sub">In the same terminal, paste these two:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude plugin marketplace add Rich627/whatsapp-claude-plugin</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude plugin install whatsapp-channel@whatsapp-claude-plugin</pre></div>
+      <p class="sub"><span class="why">Note:</span> this is a community plugin, not made by Anthropic or Meta. Its code: <a href="https://github.com/Rich627/whatsapp-claude-plugin" target="_blank" rel="noopener">https://github.com/Rich627/whatsapp-claude-plugin</a></p></div>
+    <div class="card"><h2><span><span class="pn">3</span> Set the second number <span class="tg">NUMÉRO</span></span></h2>
+      <p class="sub">In the terminal, one after the other:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/whatsapp-channel:configure 2126XXXXXXXX</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/exit</pre></div>
+      <p class="sub"><span class="why">Note:</span> use the second number with the country code, no + and no 0. Example: 06… becomes 2126…</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> Start it and link WhatsApp <span class="tg">WHATSAPP</span></span></h2>
+      <p class="sub">From now on, always start Claude like this:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude --dangerously-load-development-channels plugin:whatsapp-channel@whatsapp-claude-plugin</pre></div>
+      <p class="sub">A development warning appears: accept it. Claude then shows a code.</p>
+      <p class="sub">On the phone with the second number: WhatsApp → Linked devices (in Settings or the ⋮ menu) → Link a device → Link with phone number instead → type the code.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> Add your own number <span class="tg">SÉCURITÉ</span></span></h2>
+      <p class="sub">Paste:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/whatsapp-channel:access policy pairing</pre></div>
+      <p class="sub">From your main number, send any message to the second number. You get a 6-character code. Paste it here:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/whatsapp-channel:access pair &lt;code&gt;</pre></div>
+      <p class="sub"><span class="why">Result:</span> it switches back to the allowlist on its own, so nobody else can talk to your agent.</p></div>
+    <div class="card"><h2><span><span class="pn">6</span> Get the permission requests on your phone <span class="tg">PERMISSIONS</span></span></h2>
+      <p class="sub">Claude shows your number’s id (it contains @). Paste it here:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/whatsapp-channel:access set owner &lt;id&gt;</pre></div>
+      <p class="sub">Before it does something, Claude asks you on WhatsApp. Answer yes or no, followed by the 5-letter code from its message (example: yes abcde).</p>
+      <p class="sub"><span class="why">Why:</span> without this, the requests go to the second number’s own chat, where nobody sees them, and Claude keeps waiting.</p></div>
+    <div class="card"><h2>EVERY DAY</h2><p class="sub">• Open the terminal, run the step 4 command, and leave the window open.</p><p class="sub">• Send a message to the second number from your phone. Claude does the work on the PC and answers on WhatsApp.</p><p class="sub">• The first time, Claude may ask at the PC to use the WhatsApp reply tool. Accept it.</p></div>
+    <div class="card"><h2>3 THINGS WE WON’T HIDE</h2>
+      <div class="layer"><span class="n">1</span><p>WhatsApp can ban the number, because this link isn’t official. That’s why you use a second number.</p></div>
+      <div class="layer"><span class="n">2</span><p>The plugin isn’t made by Anthropic or Meta. Read its code, or ask Claude to read it for you, before installing.</p></div>
+      <div class="layer"><span class="n">3</span><p>Never add <code>--dangerously-skip-permissions</code>. Keep Claude asking you before it acts.</p></div>
+    </div>
+    <p class="foot">Not made or endorsed by Anthropic or Meta. Steps taken from the plugin’s own docs (26 Nov 2026).</p>
+  </section>
+  <section class="lang" id="fr"><h3 class="plang">FRANÇAIS</h3>
+    <div class="card"><h2>CE QU’IL TE FAUT</h2>
+      <div class="layer"><span class="n">1</span><p>Un PC (Windows ou Mac) qui reste allumé, avec le terminal ouvert.</p></div>
+      <div class="layer"><span class="n">2</span><p>Claude Pro : 20 $/mois (17 $/mois en abonnement annuel). Le plan gratuit n’inclut pas Claude Code.</p></div>
+      <div class="layer"><span class="n">3</span><p>Un deuxième numéro WhatsApp, pas ton numéro principal. Une deuxième SIM avec WhatsApp Business fonctionne.</p></div>
+    </div>
+    <div class="card"><h2><span><span class="pn">1</span> Installe Claude Code <span class="tg">INSTALL</span></span></h2>
+      <p class="sub">Ouvre PowerShell (Windows) ou Terminal (Mac) et colle :</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copier</button></div>
+<pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copier</button></div>
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+      <p class="sub">Ensuite tape <code>claude</code> et connecte-toi avec ton compte Claude.</p>
+      <p class="sub">Installe aussi Bun, car le plugin en a besoin. Puis ferme et rouvre le terminal :</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copier</button></div>
+<pre>powershell -c "irm bun.sh/install.ps1|iex"</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copier</button></div>
+<pre>curl -fsSL https://bun.com/install | bash</pre></div>
+      <p class="sub"><span class="why">Astuce:</span> sur Windows, Claude Code recommande d’installer Git for Windows (git-scm.com).</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Ajoute le plugin WhatsApp <span class="tg">PLUGIN</span></span></h2>
+      <p class="sub">Dans le même terminal, colle ces deux commandes :</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>claude plugin marketplace add Rich627/whatsapp-claude-plugin</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>claude plugin install whatsapp-channel@whatsapp-claude-plugin</pre></div>
+      <p class="sub"><span class="why">Note:</span> c’est un plugin de la communauté, pas fait par Anthropic ni Meta. Son code : <a href="https://github.com/Rich627/whatsapp-claude-plugin" target="_blank" rel="noopener">https://github.com/Rich627/whatsapp-claude-plugin</a></p></div>
+    <div class="card"><h2><span><span class="pn">3</span> Configure le deuxième numéro <span class="tg">NUMÉRO</span></span></h2>
+      <p class="sub">Dans le terminal, l’une après l’autre :</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>claude</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>/whatsapp-channel:configure 2126XXXXXXXX</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>/exit</pre></div>
+      <p class="sub"><span class="why">Note:</span> utilise le deuxième numéro avec l’indicatif du pays, sans + et sans 0. Exemple : 06… devient 2126…</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> Lance-le et relie WhatsApp <span class="tg">WHATSAPP</span></span></h2>
+      <p class="sub">Désormais, lance toujours Claude comme ça :</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>claude --dangerously-load-development-channels plugin:whatsapp-channel@whatsapp-claude-plugin</pre></div>
+      <p class="sub">Un avertissement de développement apparaît : accepte-le. Claude affiche ensuite un code.</p>
+      <p class="sub">Sur le téléphone du deuxième numéro : WhatsApp → Appareils connectés (dans Réglages ou le menu ⋮) → Connecter un appareil → l’option avec le numéro de téléphone (pas le QR code) → tape le code.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> Ajoute ton propre numéro <span class="tg">SÉCURITÉ</span></span></h2>
+      <p class="sub">Colle :</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>/whatsapp-channel:access policy pairing</pre></div>
+      <p class="sub">Depuis ton numéro principal, envoie n’importe quel message au deuxième numéro. Tu reçois un code de 6 caractères. Colle-le ici :</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>/whatsapp-channel:access pair &lt;code&gt;</pre></div>
+      <p class="sub"><span class="why">Résultat:</span> il revient tout seul à l’allowlist, donc personne d’autre ne peut parler à ton agent.</p></div>
+    <div class="card"><h2><span><span class="pn">6</span> Reçois les demandes d’autorisation sur ton téléphone <span class="tg">PERMISSIONS</span></span></h2>
+      <p class="sub">Claude affiche l’id de ton numéro (il contient @). Colle-le ici :</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>/whatsapp-channel:access set owner &lt;id&gt;</pre></div>
+      <p class="sub">Avant d’agir, Claude te demande sur WhatsApp. Réponds yes ou no, suivi du code de 5 lettres de son message (exemple : yes abcde).</p>
+      <p class="sub"><span class="why">Pourquoi:</span> sans ça, les demandes vont dans le chat du deuxième numéro lui-même, où personne ne les voit, et Claude reste à attendre.</p></div>
+    <div class="card"><h2>CHAQUE JOUR</h2><p class="sub">• Ouvre le terminal, lance la commande de l’étape 4 et laisse la fenêtre ouverte.</p><p class="sub">• Envoie un message au deuxième numéro depuis ton téléphone. Claude travaille sur le PC et répond sur WhatsApp.</p><p class="sub">• La première fois, Claude peut te demander, sur le PC, d’utiliser l’outil de réponse WhatsApp. Accepte.</p></div>
+    <div class="card"><h2>3 CHOSES QU’ON NE CACHE PAS</h2>
+      <div class="layer"><span class="n">1</span><p>WhatsApp peut bannir le numéro, car ce lien n’est pas officiel. C’est pour ça qu’on utilise un deuxième numéro.</p></div>
+      <div class="layer"><span class="n">2</span><p>Le plugin n’est pas fait par Anthropic ni Meta. Lis son code, ou demande à Claude de le lire pour toi, avant de l’installer.</p></div>
+      <div class="layer"><span class="n">3</span><p>N’ajoute jamais <code>--dangerously-skip-permissions</code>. Garde Claude en mode « il demande avant d’agir ».</p></div>
+    </div>
+    <p class="foot">Non créé ni approuvé par Anthropic ou Meta. Étapes tirées de la doc du plugin (26 nov. 2026).</p>
+  </section>
+</main>
+<script>
+  const H = {"dj":["Awel AI agent dyalek f WhatsApp","Claude Code + plugin dyal WhatsApp. Katsifet message mn t-telifoun, Claude kaykhdem f l-PC dyalek w kayjawbek f WhatsApp."],"en":["Your first AI agent on WhatsApp","Claude Code + a WhatsApp plugin. You send a message from your phone, Claude works on your PC and answers you on WhatsApp."],"fr":["Ton premier agent IA sur WhatsApp","Claude Code + un plugin WhatsApp. Tu envoies un message depuis ton téléphone, Claude travaille sur ton PC et te répond sur WhatsApp."]};
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === t));
+    document.querySelectorAll('.lang').forEach((s) => s.classList.toggle('on', s.id === t.dataset.l));
+    document.querySelectorAll('.lang.on .card').forEach((c) => c.classList.add('in'));
+    document.querySelector('h1').textContent = H[t.dataset.l][0]; document.querySelector('.lead').textContent = H[t.dataset.l][1];
+  }));
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 }) : null;
+  document.querySelectorAll('.card').forEach((c) => io ? io.observe(c) : c.classList.add('in'));
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+    const pre = b.closest('.cmd').querySelector('pre'), txt = pre.innerText;
+    try { await navigator.clipboard.writeText(txt); } catch (e) { const r = document.createRange(); r.selectNode(pre); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+    const old = b.textContent; b.textContent = '✓'; b.classList.add('done'); setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 1400);
+  }));
+</script>
+</body></html>
