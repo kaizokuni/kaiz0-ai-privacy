@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KITCHEN · 9ess l-consommation dyal Claude Code — kaizo.ai</title>
+<style>
+  :root { --ink: #161412; --red: #e8352a; --amb: #ffb300; --paper: #fffdf9; --ground: #f6f2ec; --muted: #6d675f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--ink); background-color: var(--ground);
+    background-image: linear-gradient(#e6ded2 1px, transparent 1px), linear-gradient(90deg, #e6ded2 1px, transparent 1px); background-size: 28px 28px; }
+  main { max-width: 560px; margin: 0 auto; padding: 26px 16px 56px; }
+  .sig { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 20px; }
+  .sig b { color: var(--red); }
+  h1 { font-size: 32px; line-height: 1.12; margin: 18px 0 6px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 17px; line-height: 1.5; margin: 0 0 6px; }
+  .hero { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 16px 0 4px; }
+  .hero .agent { filter: drop-shadow(3px 5px 2px rgba(22,20,18,.26)); overflow: visible; }
+  .chips { display: grid; grid-template-columns: repeat(2, auto); gap: 8px; }
+  .chips span { font-weight: 800; font-size: 13px; letter-spacing: .04em; padding: 7px 10px; text-align: center; background: var(--amb); border: 2.5px solid var(--ink);
+    border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); opacity: 0; transform: translateY(12px); animation: rise .45s cubic-bezier(.2,.9,.3,1.3) forwards; }
+  .chips span:nth-child(1) { animation-delay: 0.20s; } .chips span:nth-child(2) { animation-delay: 0.38s; } .chips span:nth-child(3) { animation-delay: 0.56s; } .chips span:nth-child(4) { animation-delay: 0.74s; } .chips span:nth-child(5) { animation-delay: 0.92s; }
+  .chips span:nth-child(4) { background: var(--red); color: #fff; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .tabs { display: flex; gap: 8px; margin: 18px 0 4px; }
+  .tab { flex: 1; font-weight: 800; font-size: 14px; letter-spacing: .04em; padding: 10px 0; text-align: center; background: var(--paper); border: 3px solid var(--ink);
+    border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; color: var(--ink); }
+  .tab.on { background: var(--amb); }
+  .lang { display: none; } .lang.on { display: block; }
+  .card { background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 6px 0 var(--ink); padding: 14px 16px; margin: 16px 0;
+    opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; }
+  .card.in { opacity: 1; transform: none; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; letter-spacing: .03em; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pn { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; margin-right: 4px; }
+  .tg { font-size: 11px; font-weight: 800; letter-spacing: .05em; background: var(--amb); border: 2px solid var(--ink); border-radius: 7px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+  .sub { margin: 8px 0; font-size: 15px; line-height: 1.5; }
+  .layer { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; margin-bottom: 12px; }
+  .layer:last-child { margin-bottom: 0; }
+  .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .layer p { margin: 5px 0 0; font-size: 15px; line-height: 1.5; }
+  .why { font-weight: 800; color: var(--red); }
+  pre { white-space: pre-wrap; font-size: 14.5px; line-height: 1.5; margin: 0; background: #f3ede2; border: 1.5px dashed var(--muted); border-radius: 10px; padding: 12px; font-family: ui-monospace, Consolas, monospace; }
+  .copy { font-size: 13px; font-weight: 800; padding: 6px 12px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--amb); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; color: var(--ink); flex: none; }
+  .copy.done { background: #3ddc84; }
+  .btn { display: block; text-align: center; margin: 18px 0 8px; padding: 16px; font-weight: 800; font-size: 18px; color: #fff; background: var(--red);
+    border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 6px 0 var(--ink); text-decoration: none; transition: transform .1s, box-shadow .1s; }
+  .btn:active { transform: translate(3px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+  .plang { display: none; }
+  @media print {
+    body { background: #fff; } main { max-width: none; padding: 0; }
+    .tabs, .copy, .btn { display: none !important; }
+    .lang { display: block !important; break-before: page; } #dj { break-before: auto; }
+    .plang { display: block; font-size: 22px; letter-spacing: .06em; color: var(--red); margin: 6px 0 0; }
+    .card { opacity: 1 !important; transform: none !important; break-inside: avoid; box-shadow: 3px 4px 0 var(--ink); }
+    .chips span { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .ag, .ag * { animation: none !important; }
+  }
+  .foot { font-size: 13px; color: var(--muted); margin-top: 26px; text-align: center; }
+  
+.ag *{transform-box:fill-box}
+.ag .eyes{transform-origin:50% 50%}.ag .tassel{transform-origin:0% 0%}.ag .armR{transform-origin:0% 100%}.ag .armL{transform-origin:100% 100%}
+.ag .legL,.ag .legR{transform-origin:50% 0%}
+.m-idle .up{animation:bob 1.2s ease-in-out infinite alternate}.m-idle .eyes{animation:blink 3.2s infinite}
+.m-walk{animation:stroll 2.4s ease-in-out infinite alternate}.m-walk .legL{animation:step .5s ease-in-out infinite alternate}.m-walk .legR{animation:step .5s ease-in-out infinite alternate-reverse}.m-walk .up{animation:bob .25s ease-in-out infinite alternate}
+.m-wave .armR{animation:wave .45s ease-in-out infinite alternate}.m-wave .eyes{animation:blink 2.6s infinite}
+.m-jump{animation:jump 1.1s cubic-bezier(.3,0,.3,1) infinite}
+.m-tassel .tassel{animation:swing .9s ease-in-out infinite alternate}.m-tassel .up{animation:tilt 1.8s ease-in-out infinite alternate;transform-origin:50% 100%}
+.m-think .ball{animation:ping .6s steps(2) infinite}.m-think .eyes{animation:look 2.4s steps(1) infinite}
+@keyframes bob{to{transform:translateY(-7px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes stroll{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+@keyframes step{from{transform:translateY(0)}to{transform:translateY(-7.5px)}}
+@keyframes wave{from{transform:rotate(0deg)}to{transform:rotate(-55deg)}}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1.04,.94)}15%{transform:translateY(0) scale(1)}45%{transform:translateY(-46px) scale(.97,1.04)}75%{transform:translateY(0) scale(1)}85%{transform:translateY(0) scale(1.05,.93)}}
+@keyframes swing{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes tilt{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes ping{0%{fill:#d63a2f}50%{fill:#ffb300}}
+@keyframes look{0%{transform:translateX(0)}33%{transform:translateX(-5px)}66%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.ag,.ag *{animation:none!important}}
+  @media (prefers-reduced-motion: reduce) { .chips span { animation: none; opacity: 1; transform: none; } .card { opacity: 1; transform: none; transition: none; } }
+  .cmd { margin: 10px 0; }
+  .cmd .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; min-height: 30px; }
+  .cmd .os { font-weight: 800; font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+  pre { overflow-wrap: anywhere; word-break: break-word; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: #f3ede2; border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+  .sub a { color: var(--red); overflow-wrap: anywhere; }
+</style>
+</head><body><main>
+  <div class="sig">kaizo.<b>ai</b></div>
+  <h1>L-<em>KITCHEN</em>: 9ess l-consommation dyal Claude Code</h1>
+  <p class="lead">Model sghir kay9ra l-code, model kbir kayfekker. F t-test dyali: -37 % f l-coût, w 9/9 jawab s7a7.</p>
+  <a class="btn" href="kaiz0-KITCHEN-guide.pdf">📄 Télécharger le PDF (darija · English · français)</a>
+  <div class="tabs" role="tablist"><button class="tab on" data-l="dj">DARIJA</button><button class="tab" data-l="en">ENGLISH</button><button class="tab" data-l="fr">FRANÇAIS</button></div>
+  <section class="lang on" id="dj"><h3 class="plang">DARIJA</h3>
+    <div class="card"><h2>LI KHASSEK</h2>
+      <div class="layer"><span class="n">1</span><p>Claude Code. Claude Pro: 20$ f ch-chher (17$ f ch-chher f l-plan dyal l-3am). L-plan fabor ma fihch Claude Code.</p></div>
+      <div class="layer"><span class="n">2</span><p>Projet (dossier dyal l-code) li bghiti tkhdem 3lih.</p></div>
+      <div class="layer"><span class="n">3</span><p>5 d9aye9.</p></div>
+    </div>
+    <div class="card"><h2>N-NATAYJ DYAL T-TEST</h2><p class="sub">• Opus bou7do: 0,284 $ · 353K tokens · 37 s</p><p class="sub">• Graphify: 0,316 $ (+11 %) · 326K tokens · 41 s</p><p class="sub">• L-KITCHEN: 0,179 $ (-37 %) · 125K tokens · 80 s</p><p class="sub">• 17/11 · 1 projet · 792 fichiers · nfs s-su2al · 3 merrat · 9/9 jawab s7a7 · coût API équivalent.</p></div>
+    <div class="card"><h2><span><span class="pn">1</span> Installi Claude Code <span class="tg">INSTALL</span></span></h2>
+      <p class="sub">7el PowerShell (Windows) wla Terminal (Mac) w lse9:</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copy</button></div>
+<pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copy</button></div>
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+      <p class="sub">Mn ba3d kteb <code>claude</code> w dkhel b compte Claude dyalek.</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Jib l-skill dyal KITCHEN <span class="tg">SKILL</span></span></h2>
+      <p class="sub">Lse9 had l-commande. Katsjel l-fichier f l-blassa li kay9ra mnha Claude Code:</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copy</button></div>
+<pre>New-Item -ItemType Directory -Force "$HOME\.claude\skills\ai-kitchen" | Out-Null; irm https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md -OutFile "$HOME\.claude\skills\ai-kitchen\SKILL.md"</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copy</button></div>
+<pre>mkdir -p ~/.claude/skills/ai-kitchen &amp;&amp; curl -fsSL https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md -o ~/.claude/skills/ai-kitchen/SKILL.md</pre></div>
+      <p class="sub"><span class="why">Ntabeh:</span> 9ra l-fichier 9bel: <a href="https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md</a></p></div>
+    <div class="card"><h2><span><span class="pn">3</span> Khelli Claude ywajed l-kitchen <span class="tg">SETUP</span></span></h2>
+      <p class="sub">Dkhel l-dossier dyal l-projet dyalek, kteb <code>claude</code>, w lse9 had l-message:</p>
+      <div class="cmd"><div class="bar"><span class="os">Message</span><button class="copy">Copy</button></div>
+<pre>Set up the AI kitchen: follow the One-time setup section of the ai-kitchen skill.</pre></div>
+      <p class="sub">Claude kaywrik 5 d les agents w l-bloc li ghadi yzid f CLAUDE.md, w kaysewlek. 9ra, w ila 3jbek 9oul lih yes.</p>
+      <p class="sub"><span class="why">N-natija:</span> 5 d les cuisiniers f <code>~/.claude/agents</code> + tableau dyal routing f <code>~/.claude/CLAUDE.md</code>.</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> T2ekked <span class="tg">CHECK</span></span></h2>
+      <p class="sub">Sed Claude w 3awed 7ello (les agents kayt9raw ghir f l-bdya), mn ba3d kteb:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/exit</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/agents</pre></div>
+      <p class="sub"><span class="why">N-natija:</span> khass ybanou: planner, code-searcher, implementer, test-runner, reviewer.</p>
+      <p class="sub"><span class="why">Nasi7a:</span> ila l-plan dyalek ma fihch chi model (b7al Fable), bedel s-ster <code>model:</code> f l-fichier dyal dak l-agent l <code>opus</code>.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> Khdem 3adi <span class="tg">USE</span></span></h2>
+      <p class="sub">Model sghir (Haiku) kay9ra l-code w kay9elleb, l-model l-kbir (Opus) kayfekker w kayt2ekked. Mital:</p>
+      <div class="cmd"><div class="bar"><span class="os">Message</span><button class="copy">Copy</button></div>
+<pre>Where is the login handled? Use the code-searcher, then explain it to me.</pre></div>
+      <p class="sub"><span class="why">3lach:</span> l-model l-kbir kay9ra 9ell: f t-test dyali, Opus 9ra 125K tokens blast 353K.</p>
+      <p class="sub"><span class="why">Nasi7a:</span> l-login, l-khlas (paiement) w l-UI kayb9aw 3and Opus, machi Haiku.</p></div>
+    <div class="card"><h2><span><span class="pn">6</span> 9iss b rassek (ikhtiyari) <span class="tg">MESURE</span></span></h2>
+      <p class="sub">Dir nfs s-su2al b joj tro9, 3 merrat kol wa7da, w 9aren <code>total_cost_usd</code>. L-commandes kamlin kaynin f l-akhir dyal l-skill (Measure it on your own work).</p></div>
+    <div class="card"><h2>3 7WAYEJ MA NKHEBBIHOMCH 3LIK</h2>
+      <div class="layer"><span class="n">1</span><p>T9ila: 80 s blast 37 s f t-test dyali (merrtayn).</p></div>
+      <div class="layer"><span class="n">2</span><p>Test wa7ed: 1 projet, 1 su2al, 3 merrat (-29 %, -42 %, -44 %). Machi 7okm 3am: 9iss 3la l-khedma dyalek (étape 6).</p></div>
+      <div class="layer"><span class="n">3</span><p>S-setup kayzid fichiers f <code>~/.claude</code> (5 agents + bloc f CLAUDE.md) li kaybedlou kol session. Bach t7eyyed-hom: msse7 had 5 d les fichiers w l-bloc.</p></div>
+    </div>
+    <p class="foot">Had d-dalil machi dyal Anthropic. L-fikra mn "The AI Kitchen: which model cooks what" dyal @donimas.</p>
+  </section>
+  <section class="lang" id="en"><h3 class="plang">ENGLISH</h3>
+    <div class="card"><h2>WHAT YOU NEED</h2>
+      <div class="layer"><span class="n">1</span><p>Claude Code. Claude Pro: $20/month ($17/month on the yearly plan). The free plan doesn’t include Claude Code.</p></div>
+      <div class="layer"><span class="n">2</span><p>A project (a folder of code) you want to work on.</p></div>
+      <div class="layer"><span class="n">3</span><p>5 minutes.</p></div>
+    </div>
+    <div class="card"><h2>THE TEST RESULTS</h2><p class="sub">• Opus alone: $0.284 · 353K tokens · 37 s</p><p class="sub">• Graphify: $0.316 (+11 %) · 326K tokens · 41 s</p><p class="sub">• The KITCHEN: $0.179 (-37 %) · 125K tokens · 80 s</p><p class="sub">• 17 Nov · 1 project · 792 files · same question · 3 runs · 9/9 correct · API-equivalent cost.</p></div>
+    <div class="card"><h2><span><span class="pn">1</span> Install Claude Code <span class="tg">INSTALL</span></span></h2>
+      <p class="sub">Open PowerShell (Windows) or Terminal (Mac) and paste:</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copy</button></div>
+<pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copy</button></div>
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+      <p class="sub">Then type <code>claude</code> and log in with your Claude account.</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Get the KITCHEN skill <span class="tg">SKILL</span></span></h2>
+      <p class="sub">Paste this command. It saves the file where Claude Code looks for skills:</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copy</button></div>
+<pre>New-Item -ItemType Directory -Force "$HOME\.claude\skills\ai-kitchen" | Out-Null; irm https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md -OutFile "$HOME\.claude\skills\ai-kitchen\SKILL.md"</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copy</button></div>
+<pre>mkdir -p ~/.claude/skills/ai-kitchen &amp;&amp; curl -fsSL https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md -o ~/.claude/skills/ai-kitchen/SKILL.md</pre></div>
+      <p class="sub"><span class="why">Note:</span> read the file first: <a href="https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md</a></p></div>
+    <div class="card"><h2><span><span class="pn">3</span> Let Claude set up the kitchen <span class="tg">SETUP</span></span></h2>
+      <p class="sub">Go into your project folder, type <code>claude</code>, and paste this message:</p>
+      <div class="cmd"><div class="bar"><span class="os">Message</span><button class="copy">Copy</button></div>
+<pre>Set up the AI kitchen: follow the One-time setup section of the ai-kitchen skill.</pre></div>
+      <p class="sub">Claude shows you the 5 agents and the block it will add to CLAUDE.md, then asks you. Read it, and say yes if you agree.</p>
+      <p class="sub"><span class="why">Result:</span> 5 cooks in <code>~/.claude/agents</code> + a routing table in <code>~/.claude/CLAUDE.md</code>.</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> Check it <span class="tg">CHECK</span></span></h2>
+      <p class="sub">Close Claude and open it again (agents load at startup), then type:</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/exit</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>claude</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copy</button></div>
+<pre>/agents</pre></div>
+      <p class="sub"><span class="why">Result:</span> you should see: planner, code-searcher, implementer, test-runner, reviewer.</p>
+      <p class="sub"><span class="why">Tip:</span> if your plan doesn’t include a model (like Fable), change the <code>model:</code> line in that agent’s file to <code>opus</code>.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> Work as usual <span class="tg">USE</span></span></h2>
+      <p class="sub">The small model (Haiku) reads and searches the code, the big model (Opus) thinks and checks. Example:</p>
+      <div class="cmd"><div class="bar"><span class="os">Message</span><button class="copy">Copy</button></div>
+<pre>Where is the login handled? Use the code-searcher, then explain it to me.</pre></div>
+      <p class="sub"><span class="why">Why:</span> the big model reads less: in my test, Opus read 125K tokens instead of 353K.</p>
+      <p class="sub"><span class="why">Tip:</span> login, payments and UI stay with Opus, never Haiku.</p></div>
+    <div class="card"><h2><span><span class="pn">6</span> Measure it yourself (optional) <span class="tg">MESURE</span></span></h2>
+      <p class="sub">Ask the same question both ways, 3 times each, and compare <code>total_cost_usd</code>. The exact commands are at the end of the skill (Measure it on your own work).</p></div>
+    <div class="card"><h2>3 THINGS WE WON’T HIDE</h2>
+      <div class="layer"><span class="n">1</span><p>It’s slower: 80 s instead of 37 s in my test (2x).</p></div>
+      <div class="layer"><span class="n">2</span><p>One test: 1 project, 1 question, 3 runs (-29 %, -42 %, -44 %). Not a general rule: measure it on your own work (step 6).</p></div>
+      <div class="layer"><span class="n">3</span><p>The setup adds files in <code>~/.claude</code> (5 agents + a block in CLAUDE.md) that change every session. To undo it, delete those 5 files and the block.</p></div>
+    </div>
+    <p class="foot">Not made or endorsed by Anthropic. Idea from “The AI Kitchen: which model cooks what” by @donimas.</p>
+  </section>
+  <section class="lang" id="fr"><h3 class="plang">FRANÇAIS</h3>
+    <div class="card"><h2>CE QU’IL TE FAUT</h2>
+      <div class="layer"><span class="n">1</span><p>Claude Code. Claude Pro : 20 $/mois (17 $/mois en abonnement annuel). Le plan gratuit n’inclut pas Claude Code.</p></div>
+      <div class="layer"><span class="n">2</span><p>Un projet (un dossier de code) sur lequel tu travailles.</p></div>
+      <div class="layer"><span class="n">3</span><p>5 minutes.</p></div>
+    </div>
+    <div class="card"><h2>LES RÉSULTATS DU TEST</h2><p class="sub">• Opus seul : 0,284 $ · 353K tokens · 37 s</p><p class="sub">• Graphify : 0,316 $ (+11 %) · 326K tokens · 41 s</p><p class="sub">• La KITCHEN : 0,179 $ (-37 %) · 125K tokens · 80 s</p><p class="sub">• 17/11 · 1 projet · 792 fichiers · même question · 3 essais · 9/9 justes · coût API équivalent.</p></div>
+    <div class="card"><h2><span><span class="pn">1</span> Installe Claude Code <span class="tg">INSTALL</span></span></h2>
+      <p class="sub">Ouvre PowerShell (Windows) ou Terminal (Mac) et colle :</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copier</button></div>
+<pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copier</button></div>
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+      <p class="sub">Ensuite tape <code>claude</code> et connecte-toi avec ton compte Claude.</p></div>
+    <div class="card"><h2><span><span class="pn">2</span> Récupère le skill KITCHEN <span class="tg">SKILL</span></span></h2>
+      <p class="sub">Colle cette commande. Elle enregistre le fichier là où Claude Code cherche les skills :</p>
+      <div class="cmd"><div class="bar"><span class="os">Windows</span><button class="copy">Copier</button></div>
+<pre>New-Item -ItemType Directory -Force "$HOME\.claude\skills\ai-kitchen" | Out-Null; irm https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md -OutFile "$HOME\.claude\skills\ai-kitchen\SKILL.md"</pre></div>
+      <div class="cmd"><div class="bar"><span class="os">Mac</span><button class="copy">Copier</button></div>
+<pre>mkdir -p ~/.claude/skills/ai-kitchen &amp;&amp; curl -fsSL https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md -o ~/.claude/skills/ai-kitchen/SKILL.md</pre></div>
+      <p class="sub"><span class="why">Note:</span> lis le fichier avant : <a href="https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/kaizokuni/kaiz0-ai-privacy/main/kitchen/ai-kitchen-SKILL.md</a></p></div>
+    <div class="card"><h2><span><span class="pn">3</span> Laisse Claude installer la cuisine <span class="tg">SETUP</span></span></h2>
+      <p class="sub">Va dans le dossier de ton projet, tape <code>claude</code> et colle ce message :</p>
+      <div class="cmd"><div class="bar"><span class="os">Message</span><button class="copy">Copier</button></div>
+<pre>Set up the AI kitchen: follow the One-time setup section of the ai-kitchen skill.</pre></div>
+      <p class="sub">Claude te montre les 5 agents et le bloc qu’il va ajouter à CLAUDE.md, puis te demande. Lis-le, et réponds yes si tu es d’accord.</p>
+      <p class="sub"><span class="why">Résultat:</span> 5 cuisiniers dans <code>~/.claude/agents</code> + un tableau de routage dans <code>~/.claude/CLAUDE.md</code>.</p></div>
+    <div class="card"><h2><span><span class="pn">4</span> Vérifie <span class="tg">CHECK</span></span></h2>
+      <p class="sub">Ferme Claude et rouvre-le (les agents se chargent au démarrage), puis tape :</p>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>/exit</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>claude</pre></div>
+      <div class="cmd"><div class="bar"><span class="os"></span><button class="copy">Copier</button></div>
+<pre>/agents</pre></div>
+      <p class="sub"><span class="why">Résultat:</span> tu dois voir : planner, code-searcher, implementer, test-runner, reviewer.</p>
+      <p class="sub"><span class="why">Astuce:</span> si ton abonnement n’inclut pas un modèle (comme Fable), remplace la ligne <code>model:</code> du fichier de cet agent par <code>opus</code>.</p></div>
+    <div class="card"><h2><span><span class="pn">5</span> Travaille normalement <span class="tg">USE</span></span></h2>
+      <p class="sub">Le petit modèle (Haiku) lit et cherche dans le code, le grand modèle (Opus) réfléchit et vérifie. Exemple :</p>
+      <div class="cmd"><div class="bar"><span class="os">Message</span><button class="copy">Copier</button></div>
+<pre>Where is the login handled? Use the code-searcher, then explain it to me.</pre></div>
+      <p class="sub"><span class="why">Pourquoi:</span> le grand modèle lit moins : dans mon test, Opus a lu 125K tokens au lieu de 353K.</p>
+      <p class="sub"><span class="why">Astuce:</span> le login, les paiements et l’UI restent chez Opus, jamais Haiku.</p></div>
+    <div class="card"><h2><span><span class="pn">6</span> Mesure-le toi-même (optionnel) <span class="tg">MESURE</span></span></h2>
+      <p class="sub">Pose la même question des deux façons, 3 fois chacune, et compare <code>total_cost_usd</code>. Les commandes exactes sont à la fin du skill (Measure it on your own work).</p></div>
+    <div class="card"><h2>3 CHOSES QU’ON NE CACHE PAS</h2>
+      <div class="layer"><span class="n">1</span><p>C’est plus lent : 80 s au lieu de 37 s dans mon test (2x).</p></div>
+      <div class="layer"><span class="n">2</span><p>Un seul test : 1 projet, 1 question, 3 essais (-29 %, -42 %, -44 %). Pas une règle générale : mesure-le sur ton propre travail (étape 6).</p></div>
+      <div class="layer"><span class="n">3</span><p>L’installation ajoute des fichiers dans <code>~/.claude</code> (5 agents + un bloc dans CLAUDE.md) qui changent chaque session. Pour annuler, supprime ces 5 fichiers et le bloc.</p></div>
+    </div>
+    <p class="foot">Non créé ni approuvé par Anthropic. Idée tirée de « The AI Kitchen: which model cooks what » de @donimas.</p>
+  </section>
+</main>
+<script>
+  const H = {"dj":["L-KITCHEN: 9ess l-consommation dyal Claude Code","Model sghir kay9ra l-code, model kbir kayfekker. F t-test dyali: -37 % f l-coût, w 9/9 jawab s7a7."],"en":["The KITCHEN: cut Claude Code’s usage","A small model reads the code, a big model thinks. In my test: -37 % cost, 9/9 correct answers."],"fr":["La KITCHEN : réduis la consommation de Claude Code","Un petit modèle lit le code, un grand modèle réfléchit. Dans mon test : -37 % de coût, 9/9 réponses justes."]};
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === t));
+    document.querySelectorAll('.lang').forEach((s) => s.classList.toggle('on', s.id === t.dataset.l));
+    document.querySelectorAll('.lang.on .card').forEach((c) => c.classList.add('in'));
+    document.querySelector('h1').textContent = H[t.dataset.l][0]; document.querySelector('.lead').textContent = H[t.dataset.l][1];
+  }));
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 }) : null;
+  document.querySelectorAll('.card').forEach((c) => io ? io.observe(c) : c.classList.add('in'));
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+    const pre = b.closest('.cmd').querySelector('pre'), txt = pre.innerText;
+    try { await navigator.clipboard.writeText(txt); } catch (e) { const r = document.createRange(); r.selectNode(pre); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+    const old = b.textContent; b.textContent = '✓'; b.classList.add('done'); setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 1400);
+  }));
+</script>
+</body></html>
