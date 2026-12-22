@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr" data-lang="dj">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L-qamous dyal l'AI b darija · 20 kelma · kaiz0.ai</title>
+<meta name="description" content="20 AI words explained simply in darija, English and French: LLM, token, context window, RAG, MCP, agent, prompt and more.">
+<meta property="og:title" content="L-qamous dyal l'AI b darija · kaiz0.ai"><meta property="og:description" content="20 mots de l'IA expliqués simplement: darija, English, français.">
+<meta name="theme-color" content="#161412">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161412;--paper:#fffdf9;--amb:#ffb300;--red:#e8352a;--card:#1f1b18;--line:#3a332d;--mute:#b9b0a4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:Poppins,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-style:italic;font-size:22px;color:var(--paper);text-decoration:none}
+.brand b{color:var(--red)} .brand svg{width:44px;height:44px}
+.tabs{display:flex;gap:4px;background:#0f0d0c;border:2px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.5px;color:var(--mute);background:none;border:0;border-radius:10px;padding:8px 10px;cursor:pointer}
+html[data-lang=dj] .tabs [data-l=dj],html[data-lang=en] .tabs [data-l=en],html[data-lang=fr] .tabs [data-l=fr]{background:var(--amb);color:var(--ink)}
+.dj,.en,.fr{display:none}
+html[data-lang=dj] .dj,html[data-lang=en] .en,html[data-lang=fr] .fr{display:revert}
+.kw{display:inline-block;margin-top:28px;font:600 14px 'IBM Plex Mono',monospace;letter-spacing:1px;color:var(--ink);background:var(--amb);border:2px solid var(--ink);border-radius:10px;padding:3px 12px;box-shadow:4px 5px 0 var(--paper);transform:rotate(-1.5deg)}
+h1{font-weight:900;font-size:clamp(30px,8.4vw,46px);line-height:1.15;margin-top:16px;letter-spacing:-.5px}
+.lead{margin-top:12px;color:#ece5db;font-weight:500;font-size:16.5px}
+.jump{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font:600 12.5px 'IBM Plex Mono',monospace;color:var(--paper);text-decoration:none;border:2px solid var(--line);border-radius:10px;padding:4px 9px}
+h2{margin:34px 0 12px;font:600 14px 'IBM Plex Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--amb);display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:2px;background:var(--line)}
+.w{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin-bottom:12px;box-shadow:6px 7px 0 #0b0908;scroll-margin-top:12px}
+.w .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.w .n{font:600 13px 'IBM Plex Mono',monospace;color:var(--ink);background:var(--amb);border-radius:8px;padding:2px 8px}
+.w .t{font-weight:800;font-size:24px;color:var(--amb);letter-spacing:-.3px}
+.w .f{font:500 12.5px 'IBM Plex Mono',monospace;color:var(--mute)}
+.w p{margin-top:8px;font-weight:500;font-size:16px}
+.w .ex{margin-top:10px;background:#141110;border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:9px 12px;font-size:15px;font-weight:500;color:#f3ece2}
+.w .ex b{display:block;font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:1px;color:var(--red);text-transform:uppercase;margin-bottom:2px}
+.tip{margin-top:28px;border:2px dashed var(--amb);border-radius:18px;padding:14px 16px;font-weight:500;font-size:15.5px}
+.foot{margin-top:30px;text-align:center}
+.cta{display:inline-block;font-weight:800;color:var(--ink);background:var(--amb);border:3px solid var(--ink);border-radius:14px;padding:10px 22px;box-shadow:5px 6px 0 var(--red);text-decoration:none}
+.small{margin-top:16px;color:var(--mute);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="https://www.instagram.com/kaiz0.ai/"><svg class="avatar-badge" width="44" height="44" viewBox="0 0 172 172" style="overflow:visible"><defs><clipPath id="avb1"><circle cx="80" cy="80" r="74"/></clipPath></defs>
+  <circle cx="87" cy="88" r="76.5" fill="#161412"/><circle cx="80" cy="80" r="74" fill="#ffb300"/><g clip-path="url(#avb1)"><g transform="translate(14,32) scale(1.1)"><g class="av " shape-rendering="crispEdges"><g class="legL"><rect x="30" y="157.5" width="30.4" height="7.9" fill="#3f4f78"/><rect x="30" y="165" width="22.9" height="7.9" fill="#3f4f78"/><rect x="30" y="172.5" width="15.4" height="7.9" fill="#3f4f78"/><rect x="45" y="172.5" width="7.9" height="7.9" fill="#2e3a5a"/><rect x="30" y="180" width="15.4" height="7.9" fill="#3f4f78"/><rect x="45" y="180" width="7.9" height="7.9" fill="#2e3a5a"/><rect x="22.5" y="187.5" width="30.4" height="7.9" fill="#f2b632"/><rect x="7.5" y="195" width="45.4" height="7.9" fill="#f2b632"/><rect x="7.5" y="202.5" width="45.4" height="7.9" fill="#c98a12"/></g><g class="legR"><rect x="60" y="157.5" width="30.4" height="7.9" fill="#3f4f78"/><rect x="67.5" y="165" width="22.9" height="7.9" fill="#3f4f78"/><rect x="67.5" y="172.5" width="15.4" height="7.9" fill="#3f4f78"/><rect x="82.5" y="172.5" width="7.9" height="7.9" fill="#2e3a5a"/><rect x="67.5" y="180" width="15.4" height="7.9" fill="#3f4f78"/><rect x="82.5" y="180" width="7.9" height="7.9" fill="#2e3a5a"/><rect x="67.5" y="187.5" width="30.4" height="7.9" fill="#f2b632"/><rect x="67.5" y="195" width="45.4" height="7.9" fill="#f2b632"/><rect x="67.5" y="202.5" width="45.4" height="7.9" fill="#c98a12"/></g><g class="up"><g class="torso"><rect x="15" y="90" width="15.4" height="7.9" fill="#2b2826"/><rect x="90" y="90" width="15.4" height="7.9" fill="#2b2826"/><rect x="15" y="97.5" width="30.4" height="7.9" fill="#2b2826"/><rect x="45" y="97.5" width="30.4" height="7.9" fill="#d39d74"/><rect x="75" y="97.5" width="30.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="105" width="30.4" height="7.9" fill="#2b2826"/><rect x="52.5" y="105" width="15.4" height="7.9" fill="#fffdf9"/><rect x="67.5" y="105" width="30.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="112.5" width="22.9" height="7.9" fill="#2b2826"/><rect x="45" y="112.5" width="7.9" height="7.9" fill="#b9b2a6"/><rect x="52.5" y="112.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="67.5" y="112.5" width="7.9" height="7.9" fill="#b9b2a6"/><rect x="75" y="112.5" width="22.9" height="7.9" fill="#2b2826"/><rect x="22.5" y="120" width="22.9" height="7.9" fill="#2b2826"/><rect x="45" y="120" width="7.9" height="7.9" fill="#b9b2a6"/><rect x="52.5" y="120" width="15.4" height="7.9" fill="#2b2826"/><rect x="67.5" y="120" width="7.9" height="7.9" fill="#b9b2a6"/><rect x="75" y="120" width="22.9" height="7.9" fill="#2b2826"/><rect x="22.5" y="127.5" width="75.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="135" width="15.4" height="7.9" fill="#2b2826"/><rect x="37.5" y="135" width="45.4" height="7.9" fill="#47413c"/><rect x="82.5" y="135" width="15.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="142.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="37.5" y="142.5" width="45.4" height="7.9" fill="#47413c"/><rect x="82.5" y="142.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="150" width="75.4" height="7.9" fill="#161412"/></g><g class="armL"><rect x="7.5" y="105" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="112.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="120" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="127.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="135" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="142.5" width="15.4" height="7.9" fill="#161412"/><rect x="7.5" y="150" width="15.4" height="7.9" fill="#e9bb92"/></g><g class="armR"><rect x="97.5" y="105" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="112.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="120" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="127.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="135" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="142.5" width="15.4" height="7.9" fill="#161412"/><rect x="97.5" y="150" width="15.4" height="7.9" fill="#e9bb92"/></g><g class="hd"><g class="head"><rect x="45" y="30" width="37.9" height="7.9" fill="#e9bb92"/><rect x="22.5" y="37.5" width="75.4" height="7.9" fill="#e9bb92"/><rect x="22.5" y="45" width="75.4" height="7.9" fill="#e9bb92"/><rect x="15" y="52.5" width="7.9" height="7.9" fill="#d39d74"/><rect x="22.5" y="52.5" width="75.4" height="7.9" fill="#e9bb92"/><rect x="97.5" y="52.5" width="7.9" height="7.9" fill="#d39d74"/><rect x="15" y="60" width="7.9" height="7.9" fill="#d39d74"/><rect x="22.5" y="60" width="75.4" height="7.9" fill="#e9bb92"/><rect x="97.5" y="60" width="7.9" height="7.9" fill="#d39d74"/><rect x="22.5" y="67.5" width="7.9" height="7.9" fill="#e9bb92"/><rect x="30" y="67.5" width="7.9" height="7.9" fill="#efab95"/><rect x="37.5" y="67.5" width="15.4" height="7.9" fill="#e9bb92"/><rect x="52.5" y="67.5" width="15.4" height="7.9" fill="#d39d74"/><rect x="67.5" y="67.5" width="15.4" height="7.9" fill="#e9bb92"/><rect x="82.5" y="67.5" width="7.9" height="7.9" fill="#efab95"/><rect x="90" y="67.5" width="7.9" height="7.9" fill="#e9bb92"/><rect x="22.5" y="75" width="22.9" height="7.9" fill="#e9bb92"/><rect x="75" y="75" width="22.9" height="7.9" fill="#e9bb92"/><rect x="22.5" y="82.5" width="75.4" height="7.9" fill="#e9bb92"/><rect x="30" y="90" width="60.4" height="7.9" fill="#e9bb92"/></g><g class="hair"><rect x="15" y="0" width="90.4" height="7.9" fill="#2a1c15"/><rect x="7.5" y="7.5" width="30.4" height="7.9" fill="#2a1c15"/><rect x="37.5" y="7.5" width="7.9" height="7.9" fill="#5b4333"/><rect x="45" y="7.5" width="22.9" height="7.9" fill="#2a1c15"/><rect x="67.5" y="7.5" width="7.9" height="7.9" fill="#5b4333"/><rect x="75" y="7.5" width="37.9" height="7.9" fill="#2a1c15"/><rect x="7.5" y="15" width="15.4" height="7.9" fill="#2a1c15"/><rect x="22.5" y="15" width="7.9" height="7.9" fill="#5b4333"/><rect x="30" y="15" width="60.4" height="7.9" fill="#2a1c15"/><rect x="90" y="15" width="7.9" height="7.9" fill="#5b4333"/><rect x="97.5" y="15" width="15.4" height="7.9" fill="#2a1c15"/><rect x="15" y="22.5" width="30.4" height="7.9" fill="#2a1c15"/><rect x="45" y="22.5" width="7.9" height="7.9" fill="#5b4333"/><rect x="52.5" y="22.5" width="15.4" height="7.9" fill="#2a1c15"/><rect x="67.5" y="22.5" width="7.9" height="7.9" fill="#5b4333"/><rect x="75" y="22.5" width="30.4" height="7.9" fill="#2a1c15"/><rect x="15" y="30" width="22.9" height="7.9" fill="#2a1c15"/><rect x="37.5" y="30" width="7.9" height="7.9" fill="#5b4333"/><rect x="82.5" y="30" width="22.9" height="7.9" fill="#2a1c15"/><rect x="15" y="37.5" width="7.9" height="7.9" fill="#8a6950"/><rect x="97.5" y="37.5" width="7.9" height="7.9" fill="#8a6950"/><rect x="15" y="45" width="7.9" height="7.9" fill="#8a6950"/><rect x="97.5" y="45" width="7.9" height="7.9" fill="#8a6950"/><rect x="30" y="-7.5" width="15.4" height="7.9" fill="#2a1c15"/><rect x="52.5" y="-7.5" width="22.9" height="7.9" fill="#2a1c15"/><rect x="82.5" y="-7.5" width="15.4" height="7.9" fill="#2a1c15"/></g><g class="stache"><rect x="45" y="75" width="30.4" height="7.9" fill="#3a2820"/></g><g class="fc fc-neutral"><g class="eyes"><rect x="30" y="52.5" width="22.9" height="7.9" fill="#ffffff"/><rect x="67.5" y="52.5" width="22.9" height="7.9" fill="#ffffff"/><rect x="30" y="60" width="7.9" height="7.9" fill="#ffffff"/><rect x="37.5" y="60" width="7.9" height="7.9" fill="#161412"/><rect x="45" y="60" width="7.9" height="7.9" fill="#ffffff"/><rect x="67.5" y="60" width="7.9" height="7.9" fill="#ffffff"/><rect x="75" y="60" width="7.9" height="7.9" fill="#161412"/><rect x="82.5" y="60" width="7.9" height="7.9" fill="#ffffff"/></g><g class="brows"><rect x="30" y="45" width="22.9" height="7.9" fill="#2a1c15"/><rect x="67.5" y="45" width="22.9" height="7.9" fill="#2a1c15"/></g><g class="mouthA"><rect x="52.5" y="82.5" width="15.4" height="7.9" fill="#c9655a"/></g></g><g class="mouthB" opacity="0"><rect x="52.5" y="82.5" width="15.4" height="7.9" fill="#5c1d18"/><rect x="52.5" y="90" width="15.4" height="7.9" fill="#5c1d18"/></g></g></g></g></g></g><circle cx="80" cy="80" r="74" fill="none" stroke="#161412" stroke-width="5"/></svg><span>kaiz0<b>.ai</b></span></a>
+    <div class="tabs"><button data-l="dj">DARIJA</button><button data-l="en">ENGLISH</button><button data-l="fr">FRANÇAIS</button></div>
+  </div>
+  <span class="kw">QAMOUS · 20</span>
+  <h1><span class="dj">L-qamous dyal l'AI b darija</span><span class="en">The AI dictionary, in plain words</span><span class="fr">Le dictionnaire de l'IA, en mots simples</span></h1>
+  <p class="lead"><span class="dj">20 kelma li ghadi tsme3 f kol video d l'AI. Kol wa7da b char7 9sir w mital, bach ma tb9ach tdir rassek fahem.</span><span class="en">20 words you will hear in every AI video. Each one with a short explanation and an example, so you never have to pretend you understood.</span><span class="fr">20 mots que tu entends dans toutes les vidéos sur l'IA. Chacun avec une explication courte et un exemple, pour ne plus faire semblant de comprendre.</span></p>
+  <div class="jump"><a href="#w1">LLM</a><a href="#w2">Token</a><a href="#w3">Context window</a><a href="#w4">Hallucination</a><a href="#w5">RAG</a><a href="#w6">MCP</a><a href="#w7">Agent</a><a href="#w8">Prompt</a><a href="#w9">System prompt</a><a href="#w10">Chatbot</a><a href="#w11">Model</a><a href="#w12">Training</a><a href="#w13">Fine-tuning</a><a href="#w14">Embedding</a><a href="#w15">Multimodal</a><a href="#w16">API</a><a href="#w17">Open source</a><a href="#w18">Temperature</a><a href="#w19">Reasoning</a><a href="#w20">Deepfake</a></div>
+
+  <h2><span class="dj">7 d l-video</span><span class="en">The 7 from the video</span><span class="fr">Les 7 de la vidéo</span></h2>
+    <article class="w" id="w1">
+      <div class="hd"><span class="n">01</span><span class="t">LLM</span><span class="f">Large Language Model</span></div>
+      <p class="dj">L'AI li kat-hder m3ak, b7al ChatGPT, Gemini w Claude. 9rat bzaf d l-ktaba, w kat-khemmen l-kelma li jaya.</p><p class="en">The AI you chat with, like ChatGPT, Gemini and Claude. It read a huge amount of text and predicts the next word.</p><p class="fr">L'IA avec laquelle tu discutes, comme ChatGPT, Gemini et Claude. Elle a lu énormément de textes et prédit le mot suivant.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Kat-kteb «atay b...» w hiya kat-kemmel «na3na3».</span><span class="en">You type "mint..." and it continues with "tea".</span><span class="fr">Tu écris « thé à la... » et elle continue « menthe ».</span></div>
+    </article>
+    <article class="w" id="w2">
+      <div class="hd"><span class="n">02</span><span class="t">Token</span></div>
+      <p class="dj">9et3a d l-kelma. L'AI ma kat9rach klmat, kat9ra tokens. L-limite w l-flous kayt7sbo b les tokens.</p><p class="en">A piece of a word. The AI reads tokens, not words. Limits and prices are counted in tokens.</p><p class="fr">Un morceau de mot. L'IA lit des tokens, pas des mots. Les limites et les prix se comptent en tokens.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">«Casablanca» t9der tkoun 3 tokens: Casa · blan · ca.</span><span class="en">"Casablanca" can be 3 tokens: Casa · blan · ca.</span><span class="fr">« Casablanca » peut faire 3 tokens : Casa · blan · ca.</span></div>
+    </article>
+    <article class="w" id="w3">
+      <div class="hd"><span class="n">03</span><span class="t">Context window</span></div>
+      <p class="dj">D-dakira d l-moment: ch7al d l-hadra y9der l'AI ychouf f merra. Ila twalt l-conversation bzaf, kaynsa l-bdya.</p><p class="en">The AI's working memory: how much text it can see at once. In a very long chat, it loses the beginning.</p><p class="fr">La mémoire du moment : la quantité de texte que l'IA voit en une fois. Si la conversation est très longue, elle oublie le début.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Chat twal bzaf w bda kaykherbe9? 7ell chat jdid w 3tih résumé.</span><span class="en">A long chat starts going wrong? Open a new chat and paste a summary.</span><span class="fr">Une longue conversation qui déraille ? Ouvre un nouveau chat avec un résumé.</span></div>
+    </article>
+    <article class="w" id="w4">
+      <div class="hd"><span class="n">04</span><span class="t">Hallucination</span></div>
+      <p class="dj">Mlli l'AI kat-goul chi 7aja ghalta b thi9a kamla. Dima t2akked mn l-ma3loma.</p><p class="en">When the AI says something false with full confidence. Always check the information.</p><p class="fr">Quand l'IA dit quelque chose de faux avec une confiance totale. Vérifie toujours l'information.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Ila galt lik «l-3asima d l-Maghrib hiya Casa»: ghalta, hiya Rbat.</span><span class="en">If it tells you "the capital of Morocco is Casablanca": wrong, it is Rabat.</span><span class="fr">Si elle te dit « la capitale du Maroc est Casablanca » : faux, c'est Rabat.</span></div>
+    </article>
+    <article class="w" id="w5">
+      <div class="hd"><span class="n">05</span><span class="t">RAG</span><span class="f">Retrieval-Augmented Generation</span></div>
+      <p class="dj">9bel ma yjaweb, l'AI kay9elleb f les documents dyalek w kayjaweb mnhom, machi ghir mn rasso.</p><p class="en">Before answering, the AI searches your documents and answers from them, not only from memory.</p><p class="fr">Avant de répondre, l'IA cherche dans tes documents et répond à partir d'eux, pas seulement de mémoire.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Gemini Notebook: kat-3tih l-cours PDF w kayjawbek mn l-cours.</span><span class="en">Gemini Notebook: you give it your course PDF and it answers from the course.</span><span class="fr">Gemini Notebook : tu lui donnes ton cours en PDF et il répond à partir du cours.</span></div>
+    </article>
+    <article class="w" id="w6">
+      <div class="hd"><span class="n">06</span><span class="t">MCP</span><span class="f">Model Context Protocol</span></div>
+      <p class="dj">B7al l-prise USB d l'AI: tari9a wa7da bach l'AI ytconnecta m3a les applications dyalek.</p><p class="en">Like a USB port for AI: one standard way to connect an AI to your apps and data.</p><p class="fr">Comme une prise USB pour l'IA : un standard pour connecter une IA à tes applications et à tes données.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Kat-rbet l'AI m3a Gmail, Drive wla Notion w kay9ra mnhom nichan.</span><span class="en">You connect the AI to Gmail, Drive or Notion and it reads from them directly.</span><span class="fr">Tu connectes l'IA à Gmail, Drive ou Notion et elle y lit directement.</span></div>
+    </article>
+    <article class="w" id="w7">
+      <div class="hd"><span class="n">07</span><span class="t">Agent</span></div>
+      <p class="dj">AI li ma kayjawbekch ghir: kaydir l-khedma. Kay7ell l-browser, kayklicki, w kaykemmel bou7do.</p><p class="en">An AI that doesn't just answer: it does the task. It opens the browser, clicks and finishes on its own.</p><p class="fr">Une IA qui ne fait pas que répondre : elle fait le travail. Elle ouvre le navigateur, clique et termine toute seule.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Kat-goul lih «9elleb liya 3la 5 stages f Casa w 7etthom f tableau» w kaydirha.</span><span class="en">You say "find 5 internships in Casablanca and put them in a table" and it does it.</span><span class="fr">Tu dis « trouve-moi 5 stages à Casablanca et mets-les dans un tableau » et il le fait.</span></div>
+    </article>
+
+  <h2><span class="dj">L-asas</span><span class="en">The basics</span><span class="fr">Les bases</span></h2>
+    <article class="w" id="w8">
+      <div class="hd"><span class="n">08</span><span class="t">Prompt</span></div>
+      <p class="dj">L-message li kat-kteb l l'AI. Kol ma kan wade7, kol ma kan l-jawab 7sen.</p><p class="en">The message you write to the AI. The clearer it is, the better the answer.</p><p class="fr">Le message que tu écris à l'IA. Plus il est clair, meilleure est la réponse.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Blast «kteb liya email», goul: «kteb email l l-prof, b l-adab, 5 stor, 3la t-ta2khir d l-projet».</span><span class="en">Instead of "write an email", say: "write a polite 5-line email to my teacher about my late project".</span><span class="fr">Au lieu de « écris un email », dis : « écris un email poli de 5 lignes à mon prof pour le retard du projet ».</span></div>
+    </article>
+    <article class="w" id="w9">
+      <div class="hd"><span class="n">09</span><span class="t">System prompt</span></div>
+      <p class="dj">Les instructions li kayakhodhom l'AI 9bel ma tbda l-hadra: chkoun houwa w kifach yjaweb.</p><p class="en">The instructions the AI gets before the chat starts: who it is and how it should answer.</p><p class="fr">Les instructions données à l'IA avant la conversation : qui elle est et comment elle doit répondre.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">«Nta prof d les maths, jaweb b sahel w b amtila».</span><span class="en">"You are a maths teacher, answer simply and with examples."</span><span class="fr">« Tu es prof de maths, réponds simplement et avec des exemples. »</span></div>
+    </article>
+    <article class="w" id="w10">
+      <div class="hd"><span class="n">10</span><span class="t">Chatbot</span></div>
+      <p class="dj">L-application li kat-hder fiha m3a l'AI. L-LLM houwa l-moteur, l-chatbot houwa l-wajiha.</p><p class="en">The app where you talk with the AI. The LLM is the engine, the chatbot is the interface.</p><p class="fr">L'application où tu parles avec l'IA. Le LLM est le moteur, le chatbot est l'interface.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">ChatGPT houwa l-chatbot. GPT houwa l-modèle li khddam mn te7t.</span><span class="en">ChatGPT is the chatbot. GPT is the model running underneath.</span><span class="fr">ChatGPT est le chatbot. GPT est le modèle qui tourne derrière.</span></div>
+    </article>
+    <article class="w" id="w11">
+      <div class="hd"><span class="n">11</span><span class="t">Model</span><span class="f">Modèle</span></div>
+      <p class="dj">L-mokh d l'AI: version m3ayna mderrba. L-kbir dki w t9il, s-sghir khfif w rkhis.</p><p class="en">The AI's brain: one specific trained version. Big ones are smarter and slower, small ones are faster and cheaper.</p><p class="fr">Le cerveau de l'IA : une version entraînée précise. Les grands sont plus intelligents et plus lents, les petits plus rapides et moins chers.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">F nfs l-application t9der tkhtar bin modèle sari3 w modèle kay-fekker ktar.</span><span class="en">In the same app you can pick a fast model or one that thinks more.</span><span class="fr">Dans la même application, tu peux choisir un modèle rapide ou un modèle qui réfléchit plus.</span></div>
+    </article>
+    <article class="w" id="w12">
+      <div class="hd"><span class="n">12</span><span class="t">Training</span><span class="f">Entraînement</span></div>
+      <p class="dj">L-mer7ala li kayt3ellem fiha l-modèle mn bzaf d les données (ktaba, tsawer...) 9bel ma ykhrej.</p><p class="en">The stage where the model learns from a huge amount of data (text, images...) before it is released.</p><p class="fr">L'étape où le modèle apprend à partir d'énormément de données (textes, images...) avant sa sortie.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">3la dak chi l-modèle 3ndo «date limite»: ma kay3refch chno w9e3 mn be3dha ila ma 9ellebch f l-web.</span><span class="en">That is why a model has a cutoff date: it does not know what happened after it unless it searches the web.</span><span class="fr">C'est pour ça qu'un modèle a une date limite : il ne sait pas ce qui s'est passé après, sauf s'il cherche sur le web.</span></div>
+    </article>
+    <article class="w" id="w13">
+      <div class="hd"><span class="n">13</span><span class="t">Fine-tuning</span></div>
+      <p class="dj">Kat-zid tderreb modèle wajed 3la les exemples dyalek bach ywelli mkhtass f chi 7aja.</p><p class="en">Training an existing model a bit more on your own examples so it becomes a specialist.</p><p class="fr">Entraîner un peu plus un modèle existant sur tes propres exemples pour le spécialiser.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Charika kat-derreb modèle 3la les réponses d service client dyalha.</span><span class="en">A company trains a model on its own customer-service answers.</span><span class="fr">Une entreprise entraîne un modèle sur les réponses de son service client.</span></div>
+    </article>
+
+  <h2><span class="dj">Bach tzid l-9eddam</span><span class="en">To go further</span><span class="fr">Pour aller plus loin</span></h2>
+    <article class="w" id="w14">
+      <div class="hd"><span class="n">14</span><span class="t">Embedding</span></div>
+      <p class="dj">Kat-7ewwel l-ktaba l ar9am bach l'AI y9aren l-ma3na: jomal 9rab f l-ma3na = ar9am 9rab.</p><p class="en">Turning text into numbers so the AI can compare meaning: similar sentences get similar numbers.</p><p class="fr">Transformer un texte en nombres pour comparer le sens : des phrases proches ont des nombres proches.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Hakka l-ba7t kayl9a «tomobil» 7ta ila ktebti «voiture».</span><span class="en">That is how a search finds "car" even if you typed "automobile".</span><span class="fr">C'est comme ça qu'une recherche trouve « voiture » même si tu as écrit « automobile ».</span></div>
+    </article>
+    <article class="w" id="w15">
+      <div class="hd"><span class="n">15</span><span class="t">Multimodal</span></div>
+      <p class="dj">AI li kayfhem ktar mn l-ktaba: tsawer, sout, video.</p><p class="en">An AI that understands more than text: images, audio, video.</p><p class="fr">Une IA qui comprend plus que le texte : images, audio, vidéo.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Kat-sewwer tamrin d les maths w kat-goul lih «chre7 liya».</span><span class="en">You take a photo of a maths exercise and say "explain it to me".</span><span class="fr">Tu prends en photo un exercice de maths et tu dis « explique-moi ».</span></div>
+    </article>
+    <article class="w" id="w16">
+      <div class="hd"><span class="n">16</span><span class="t">API</span></div>
+      <p class="dj">L-bab li kay-dkhlo mnno les développeurs bach y-khddmo l'AI wast les applications dyalhom. L-khlas b les tokens.</p><p class="en">The door developers use to plug the AI into their own apps. You pay per token.</p><p class="fr">La porte par laquelle les développeurs branchent l'IA dans leurs propres applications. On paie au token.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Application d livraison fiha assistant kayjaweb l-clients: khddama b API.</span><span class="en">A delivery app with an assistant that answers customers: it runs on an API.</span><span class="fr">Une appli de livraison avec un assistant qui répond aux clients : elle passe par une API.</span></div>
+    </article>
+    <article class="w" id="w17">
+      <div class="hd"><span class="n">17</span><span class="t">Open source</span></div>
+      <p class="dj">Modèle li t9der t-téléchargih w tkhddmo f PC dyalek, bla internet w bla abonnement.</p><p class="en">A model you can download and run on your own computer, offline and without a subscription.</p><p class="fr">Un modèle que tu peux télécharger et faire tourner sur ton propre PC, hors ligne et sans abonnement.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Llama, Mistral w Gemma: kat-khddmhom b Ollama f PC dyalek.</span><span class="en">Llama, Mistral and Gemma: you run them with Ollama on your PC.</span><span class="fr">Llama, Mistral et Gemma : tu les lances avec Ollama sur ton PC.</span></div>
+    </article>
+    <article class="w" id="w18">
+      <div class="hd"><span class="n">18</span><span class="t">Temperature</span></div>
+      <p class="dj">L-bouton d l-ibda3: wati = ajwiba thabta, 3ali = ajwiba mbd3a ktar w ghalat ktar.</p><p class="en">The creativity dial: low = steady, predictable answers; high = more creative, more mistakes.</p><p class="fr">Le réglage de créativité : bas = réponses stables ; haut = plus créatif, plus d'erreurs.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">L l-7sab: wati. L smiyat d projet: 3ali.</span><span class="en">For calculations: low. For brainstorming project names: high.</span><span class="fr">Pour des calculs : bas. Pour trouver des noms de projet : haut.</span></div>
+    </article>
+    <article class="w" id="w19">
+      <div class="hd"><span class="n">19</span><span class="t">Reasoning</span><span class="f">Thinking mode</span></div>
+      <p class="dj">Mode li kay-fekker fih l'AI khatwa b khatwa 9bel ma yjaweb. T9il chwiya, walakin 7sen f l-masa2il s-s3ab.</p><p class="en">A mode where the AI thinks step by step before answering. Slower, but better on hard problems.</p><p class="fr">Un mode où l'IA réfléchit étape par étape avant de répondre. Plus lent, mais meilleur sur les problèmes difficiles.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Tamrin d les maths wla bug f l-code: khddem mode «Thinking».</span><span class="en">A maths exercise or a bug in your code: turn on "Thinking" mode.</span><span class="fr">Un exercice de maths ou un bug dans ton code : active le mode « Thinking ».</span></div>
+    </article>
+    <article class="w" id="w20">
+      <div class="hd"><span class="n">20</span><span class="t">Deepfake</span></div>
+      <p class="dj">Video, tswira wla sout mzowwer b l'AI w kayban b7al 79i9i.</p><p class="en">A video, image or voice faked with AI that looks or sounds real.</p><p class="fr">Une vidéo, une image ou une voix truquée par IA qui paraît réelle.</p>
+      <div class="ex"><b><span class="dj">Mital</span><span class="en">Example</span><span class="fr">Exemple</span></b><span class="dj">Appel b sout «weldek» kaytleb l-flous: 9te3 w 3eyyet lih nta.</span><span class="en">A call with "your son's" voice asking for money: hang up and call him back yourself.</span><span class="fr">Un appel avec la voix de « ton fils » qui demande de l'argent : raccroche et rappelle-le toi-même.</span></div>
+    </article>
+  <div class="tip"><span class="dj">Sme3ti kelma jdida ma kaynach hna? Sewwel l'AI: «chre7 liya [l-kelma] b7al ila 3ndi 12 3am, b mital mn l-Maghrib».</span><span class="en">Heard a new word that is not here? Ask the AI: "explain [the word] like I am 12, with an everyday example".</span><span class="fr">Tu entends un mot nouveau qui n'est pas ici ? Demande à l'IA : « explique-moi [le mot] comme si j'avais 12 ans, avec un exemple du quotidien ».</span></div>
+  <div class="foot"><a class="cta" href="https://www.instagram.com/kaiz0.ai/">Follow @kaiz0.ai</a><p class="small">kaiz0.ai · AI b darija</p></div>
+</div>
+<script>
+(function(){var h=document.documentElement,q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('kz-lang')}catch(e){}
+var set=function(l){if(['dj','en','fr'].indexOf(l)<0)return;h.dataset.lang=l;try{localStorage.setItem('kz-lang',l)}catch(e){}};set(q||s||'dj');
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});})();
+</script>
+</body></html>
