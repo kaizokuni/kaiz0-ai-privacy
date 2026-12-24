@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr" data-lang="dj">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Montage b l-AI, 0 DH · MONTAGE · kaiz0.ai</title>
+<meta name="description" content="Edit videos with AI for free: Google Antigravity, FFmpeg, Whisper and HyperFrames. Steps and prompts.">
+<meta property="og:title" content="Montage b l-AI, 0 DH · kaiz0.ai"><meta property="og:description" content="Antigravity + FFmpeg + Whisper + HyperFrames : les étapes et les prompts.">
+<meta name="theme-color" content="#161412">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161412;--paper:#fffdf9;--amb:#ffb300;--red:#e8352a;--card:#1f1b18;--line:#3a332d;--mute:#b9b0a4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:Poppins,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-style:italic;font-size:22px;color:var(--paper);text-decoration:none}
+.brand b{color:var(--red)} .brand svg{width:44px;height:44px}
+.tabs{display:flex;gap:4px;background:#0f0d0c;border:2px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.5px;color:var(--mute);background:none;border:0;border-radius:10px;padding:8px 10px;cursor:pointer}
+html[data-lang=dj] .tabs [data-l=dj],html[data-lang=en] .tabs [data-l=en],html[data-lang=fr] .tabs [data-l=fr]{background:var(--amb);color:var(--ink)}
+.dj,.en,.fr{display:none}
+html[data-lang=dj] .dj,html[data-lang=en] .en,html[data-lang=fr] .fr{display:revert}
+.kw{display:inline-block;margin-top:28px;font:600 14px 'IBM Plex Mono',monospace;letter-spacing:1px;color:var(--ink);background:var(--amb);border:2px solid var(--ink);border-radius:10px;padding:3px 12px;box-shadow:4px 5px 0 var(--paper);transform:rotate(-1.5deg)}
+h1{font-weight:900;font-size:clamp(28px,8vw,42px);line-height:1.15;margin-top:16px;letter-spacing:-.5px}
+.lead{margin-top:12px;color:#ece5db;font-weight:500;font-size:16.5px}
+.deadline{display:inline-block;margin-top:16px;font:600 13.5px 'IBM Plex Mono',monospace;letter-spacing:.5px;color:var(--paper);background:var(--red);border:2px solid var(--ink);border-radius:12px;padding:8px 14px;box-shadow:4px 5px 0 var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin-top:18px;box-shadow:6px 7px 0 #0b0908}
+.card h2{font:600 13px 'IBM Plex Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--amb);margin-bottom:10px}
+.card ul,.card ol{padding-left:20px}
+.card ul.links{list-style:none;padding-left:0;display:flex;flex-direction:column;gap:8px}
+.card li{margin-top:8px;font-weight:500;font-size:15.5px}
+.card li:first-child{margin-top:0}
+.btn{display:inline-block;margin-top:14px;font-weight:800;color:var(--ink);background:var(--amb);border:3px solid var(--ink);border-radius:14px;padding:10px 22px;box-shadow:5px 6px 0 var(--red);text-decoration:none}
+.card ul.links .btn{margin-top:0;box-shadow:3px 4px 0 var(--red);padding:8px 14px;font-size:14px}
+.unknown{margin-top:18px;border:2px dashed var(--amb);border-radius:18px;padding:14px 16px;font-weight:500;font-size:14.5px;color:var(--mute)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 13.5px/1.55 "IBM Plex Mono",monospace;background:#0f0d0c;border:2px solid var(--line);border-radius:12px;padding:14px}
+.cp{cursor:pointer;font-size:14px;font-family:inherit}
+.foot{margin-top:30px;text-align:center}
+.cta{display:inline-block;font-weight:800;color:var(--ink);background:var(--amb);border:3px solid var(--ink);border-radius:14px;padding:10px 22px;box-shadow:5px 6px 0 var(--red);text-decoration:none}
+.small{margin-top:16px;color:var(--mute);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="https://www.instagram.com/kaiz0.ai/"><svg class="avatar-badge" width="44" height="44" viewBox="0 0 172 172" style="overflow:visible"><defs><clipPath id="avb1"><circle cx="80" cy="80" r="74"/></clipPath></defs>
+  <circle cx="87" cy="88" r="76.5" fill="#161412"/><circle cx="80" cy="80" r="74" fill="#ffb300"/><g clip-path="url(#avb1)"><g transform="translate(14,32) scale(1.1)"><g class="av " shape-rendering="crispEdges"><g class="legL"><rect x="30" y="157.5" width="30.4" height="7.9" fill="#3f4f78"/><rect x="30" y="165" width="22.9" height="7.9" fill="#3f4f78"/><rect x="30" y="172.5" width="15.4" height="7.9" fill="#3f4f78"/><rect x="45" y="172.5" width="7.9" height="7.9" fill="#2e3a5a"/><rect x="30" y="180" width="15.4" height="7.9" fill="#3f4f78"/><rect x="45" y="180" width="7.9" height="7.9" fill="#2e3a5a"/><rect x="22.5" y="187.5" width="30.4" height="7.9" fill="#f2b632"/><rect x="7.5" y="195" width="45.4" height="7.9" fill="#f2b632"/><rect x="7.5" y="202.5" width="45.4" height="7.9" fill="#c98a12"/></g><g class="legR"><rect x="60" y="157.5" width="30.4" height="7.9" fill="#3f4f78"/><rect x="67.5" y="165" width="22.9" height="7.9" fill="#3f4f78"/><rect x="67.5" y="172.5" width="15.4" height="7.9" fill="#3f4f78"/><rect x="82.5" y="172.5" width="7.9" height="7.9" fill="#2e3a5a"/><rect x="67.5" y="180" width="15.4" height="7.9" fill="#3f4f78"/><rect x="82.5" y="180" width="7.9" height="7.9" fill="#2e3a5a"/><rect x="67.5" y="187.5" width="30.4" height="7.9" fill="#f2b632"/><rect x="67.5" y="195" width="45.4" height="7.9" fill="#f2b632"/><rect x="67.5" y="202.5" width="45.4" height="7.9" fill="#c98a12"/></g><g class="up"><g class="torso"><rect x="15" y="90" width="15.4" height="7.9" fill="#2b2826"/><rect x="90" y="90" width="15.4" height="7.9" fill="#2b2826"/><rect x="15" y="97.5" width="30.4" height="7.9" fill="#2b2826"/><rect x="45" y="97.5" width="30.4" height="7.9" fill="#d39d74"/><rect x="75" y="97.5" width="30.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="105" width="30.4" height="7.9" fill="#2b2826"/><rect x="52.5" y="105" width="15.4" height="7.9" fill="#fffdf9"/><rect x="67.5" y="105" width="30.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="112.5" width="22.9" height="7.9" fill="#2b2826"/><rect x="45" y="112.5" width="7.9" height="7.9" fill="#b9b2a6"/><rect x="52.5" y="112.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="67.5" y="112.5" width="7.9" height="7.9" fill="#b9b2a6"/><rect x="75" y="112.5" width="22.9" height="7.9" fill="#2b2826"/><rect x="22.5" y="120" width="22.9" height="7.9" fill="#2b2826"/><rect x="45" y="120" width="7.9" height="7.9" fill="#b9b2a6"/><rect x="52.5" y="120" width="15.4" height="7.9" fill="#2b2826"/><rect x="67.5" y="120" width="7.9" height="7.9" fill="#b9b2a6"/><rect x="75" y="120" width="22.9" height="7.9" fill="#2b2826"/><rect x="22.5" y="127.5" width="75.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="135" width="15.4" height="7.9" fill="#2b2826"/><rect x="37.5" y="135" width="45.4" height="7.9" fill="#47413c"/><rect x="82.5" y="135" width="15.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="142.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="37.5" y="142.5" width="45.4" height="7.9" fill="#47413c"/><rect x="82.5" y="142.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="22.5" y="150" width="75.4" height="7.9" fill="#161412"/></g><g class="armL"><rect x="7.5" y="105" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="112.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="120" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="127.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="135" width="15.4" height="7.9" fill="#2b2826"/><rect x="7.5" y="142.5" width="15.4" height="7.9" fill="#161412"/><rect x="7.5" y="150" width="15.4" height="7.9" fill="#e9bb92"/></g><g class="armR"><rect x="97.5" y="105" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="112.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="120" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="127.5" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="135" width="15.4" height="7.9" fill="#2b2826"/><rect x="97.5" y="142.5" width="15.4" height="7.9" fill="#161412"/><rect x="97.5" y="150" width="15.4" height="7.9" fill="#e9bb92"/></g><g class="hd"><g class="head"><rect x="45" y="30" width="37.9" height="7.9" fill="#e9bb92"/><rect x="22.5" y="37.5" width="75.4" height="7.9" fill="#e9bb92"/><rect x="22.5" y="45" width="75.4" height="7.9" fill="#e9bb92"/><rect x="15" y="52.5" width="7.9" height="7.9" fill="#d39d74"/><rect x="22.5" y="52.5" width="75.4" height="7.9" fill="#e9bb92"/><rect x="97.5" y="52.5" width="7.9" height="7.9" fill="#d39d74"/><rect x="15" y="60" width="7.9" height="7.9" fill="#d39d74"/><rect x="22.5" y="60" width="75.4" height="7.9" fill="#e9bb92"/><rect x="97.5" y="60" width="7.9" height="7.9" fill="#d39d74"/><rect x="22.5" y="67.5" width="7.9" height="7.9" fill="#e9bb92"/><rect x="30" y="67.5" width="7.9" height="7.9" fill="#efab95"/><rect x="37.5" y="67.5" width="15.4" height="7.9" fill="#e9bb92"/><rect x="52.5" y="67.5" width="15.4" height="7.9" fill="#d39d74"/><rect x="67.5" y="67.5" width="15.4" height="7.9" fill="#e9bb92"/><rect x="82.5" y="67.5" width="7.9" height="7.9" fill="#efab95"/><rect x="90" y="67.5" width="7.9" height="7.9" fill="#e9bb92"/><rect x="22.5" y="75" width="22.9" height="7.9" fill="#e9bb92"/><rect x="75" y="75" width="22.9" height="7.9" fill="#e9bb92"/><rect x="22.5" y="82.5" width="75.4" height="7.9" fill="#e9bb92"/><rect x="30" y="90" width="60.4" height="7.9" fill="#e9bb92"/></g><g class="hair"><rect x="15" y="0" width="90.4" height="7.9" fill="#2a1c15"/><rect x="7.5" y="7.5" width="30.4" height="7.9" fill="#2a1c15"/><rect x="37.5" y="7.5" width="7.9" height="7.9" fill="#5b4333"/><rect x="45" y="7.5" width="22.9" height="7.9" fill="#2a1c15"/><rect x="67.5" y="7.5" width="7.9" height="7.9" fill="#5b4333"/><rect x="75" y="7.5" width="37.9" height="7.9" fill="#2a1c15"/><rect x="7.5" y="15" width="15.4" height="7.9" fill="#2a1c15"/><rect x="22.5" y="15" width="7.9" height="7.9" fill="#5b4333"/><rect x="30" y="15" width="60.4" height="7.9" fill="#2a1c15"/><rect x="90" y="15" width="7.9" height="7.9" fill="#5b4333"/><rect x="97.5" y="15" width="15.4" height="7.9" fill="#2a1c15"/><rect x="15" y="22.5" width="30.4" height="7.9" fill="#2a1c15"/><rect x="45" y="22.5" width="7.9" height="7.9" fill="#5b4333"/><rect x="52.5" y="22.5" width="15.4" height="7.9" fill="#2a1c15"/><rect x="67.5" y="22.5" width="7.9" height="7.9" fill="#5b4333"/><rect x="75" y="22.5" width="30.4" height="7.9" fill="#2a1c15"/><rect x="15" y="30" width="22.9" height="7.9" fill="#2a1c15"/><rect x="37.5" y="30" width="7.9" height="7.9" fill="#5b4333"/><rect x="82.5" y="30" width="22.9" height="7.9" fill="#2a1c15"/><rect x="15" y="37.5" width="7.9" height="7.9" fill="#8a6950"/><rect x="97.5" y="37.5" width="7.9" height="7.9" fill="#8a6950"/><rect x="15" y="45" width="7.9" height="7.9" fill="#8a6950"/><rect x="97.5" y="45" width="7.9" height="7.9" fill="#8a6950"/><rect x="30" y="-7.5" width="15.4" height="7.9" fill="#2a1c15"/><rect x="52.5" y="-7.5" width="22.9" height="7.9" fill="#2a1c15"/><rect x="82.5" y="-7.5" width="15.4" height="7.9" fill="#2a1c15"/></g><g class="stache"><rect x="45" y="75" width="30.4" height="7.9" fill="#3a2820"/></g><g class="fc fc-neutral"><g class="eyes"><rect x="30" y="52.5" width="22.9" height="7.9" fill="#ffffff"/><rect x="67.5" y="52.5" width="22.9" height="7.9" fill="#ffffff"/><rect x="30" y="60" width="7.9" height="7.9" fill="#ffffff"/><rect x="37.5" y="60" width="7.9" height="7.9" fill="#161412"/><rect x="45" y="60" width="7.9" height="7.9" fill="#ffffff"/><rect x="67.5" y="60" width="7.9" height="7.9" fill="#ffffff"/><rect x="75" y="60" width="7.9" height="7.9" fill="#161412"/><rect x="82.5" y="60" width="7.9" height="7.9" fill="#ffffff"/></g><g class="brows"><rect x="30" y="45" width="22.9" height="7.9" fill="#2a1c15"/><rect x="67.5" y="45" width="22.9" height="7.9" fill="#2a1c15"/></g><g class="mouthA"><rect x="52.5" y="82.5" width="15.4" height="7.9" fill="#c9655a"/></g></g><g class="mouthB" opacity="0"><rect x="52.5" y="82.5" width="15.4" height="7.9" fill="#5c1d18"/><rect x="52.5" y="90" width="15.4" height="7.9" fill="#5c1d18"/></g></g></g></g></g></g><circle cx="80" cy="80" r="74" fill="none" stroke="#161412" stroke-width="5"/></svg><span>kaiz0<b>.ai</b></span></a>
+    <div class="tabs"><button data-l="dj">DARIJA</button><button data-l="en">ENGLISH</button><button data-l="fr">FRANÇAIS</button></div>
+  </div>
+  <span class="kw">MONTAGE</span>
+  <h1><span class="dj">Montage b l-AI, b 0 DH</span><span class="en">Edit videos with AI, for 0 DH</span><span class="fr">Monter ses vidéos avec l'IA, à 0 DH</span></h1>
+  <p class="lead"><span class="dj">Antigravity dyal Google + 3 dyal les outils fabor. Nta kat7ett l-video, w huwa kay9te3 s-skat w kaykteb les captions.</span><span class="en">Google's Antigravity plus 3 free tools. You add the video, it cuts the silences and writes the captions.</span><span class="fr">Antigravity de Google + 3 outils gratuits. Tu mets la vidéo, il coupe les silences et écrit les sous-titres.</span></p>
+  <div class="deadline"><span class="dj">Fabor b quota: katjedded kol simana</span><span class="en">Free with a quota, refreshed weekly</span><span class="fr">Gratuit avec un quota, renouvelé chaque semaine</span></div>
+
+    <section class="card" id="khassek">
+      <h2><span class="dj">Chno khassek</span><span class="en">What you need</span><span class="fr">Ce qu'il te faut</span></h2>
+      <ul><li><span class="dj">PC: Windows 10/11, Mac wla Linux.</span><span class="en">A computer: Windows 10/11, Mac or Linux.</span><span class="fr">Un ordinateur : Windows 10/11, Mac ou Linux.</span></li><li><span class="dj">Gmail personnel dyalek, w tkoun 3ndek 18 l-3am.</span><span class="en">A personal Gmail account, and be 18 or older.</span><span class="fr">Un compte Gmail personnel, et avoir 18 ans ou plus.</span></li><li><span class="dj">Blassa f l-disque (chi 5 giga) w connexion mzyana.</span><span class="en">Some disk space (around 5 GB) and a good connection.</span><span class="fr">De la place sur le disque (environ 5 Go) et une bonne connexion.</span></li></ul>
+      
+      
+      
+    </section>
+
+    <section class="card" id="etapes">
+      <h2><span class="dj">L-étapes</span><span class="en">The steps</span><span class="fr">Les étapes</span></h2>
+      <ol><li><span class="dj">Téléchargi Antigravity mn antigravity.google, w dkhel b Gmail dyalek.</span><span class="en">Download Antigravity from antigravity.google and sign in with your Gmail.</span><span class="fr">Télécharge Antigravity sur antigravity.google et connecte-toi avec ton Gmail.</span></li><li><span class="dj">Dir folder jdid, semmih "AI Video Editor", w 7ello f Antigravity.</span><span class="en">Create a new folder named "AI Video Editor" and open it in Antigravity.</span><span class="fr">Crée un dossier "AI Video Editor" et ouvre-le dans Antigravity.</span></li><li><span class="dj">Copy l-prompt 1 (installation). Ila tleb mennek l-permission, 9ra chno bgha ydir 9bel ma tgoul ah.</span><span class="en">Paste prompt 1 (setup). If it asks for permission, read what it wants to do before you say yes.</span><span class="fr">Colle le prompt 1 (installation). S'il demande une permission, lis ce qu'il veut faire avant d'accepter.</span></li><li><span class="dj">7ett l-video dyalek f "Raw Footage".</span><span class="en">Put your video in "Raw Footage".</span><span class="fr">Mets ta vidéo dans "Raw Footage".</span></li><li><span class="dj">Copy l-prompt 2 (montage). Beddel [YOUR LANGUAGE] b l-lougha dyal l-video.</span><span class="en">Paste prompt 2 (edit). Replace [YOUR LANGUAGE] with the language of the video.</span><span class="fr">Colle le prompt 2 (montage). Remplace [YOUR LANGUAGE] par la langue de la vidéo.</span></li><li><span class="dj">L-video wajda katl9aha f "Exports". Chouf-ha kamla 9bel ma tposti.</span><span class="en">The finished video is in "Exports". Watch all of it before you post.</span><span class="fr">La vidéo finie est dans "Exports". Regarde-la en entier avant de publier.</span></li></ol>
+      
+      <a class="btn" href="https://antigravity.google/"><span class="dj">7ell Antigravity</span><span class="en">Open Antigravity</span><span class="fr">Ouvrir Antigravity</span></a>
+      
+    </section>
+
+    <section class="card" id="p1">
+      <h2><span class="dj">Prompt 1: installation</span><span class="en">Prompt 1: setup</span><span class="fr">Prompt 1 : installation</span></h2>
+      
+      <pre>Set up this folder as my AI video editor. I am a beginner, so do the work yourself and explain each step in one simple sentence.
+
+1. Create 3 folders here: "Raw Footage", "References" and "Exports".
+2. Check if FFmpeg, Python 3 and Node.js 22 or newer are installed. If one is missing, tell me and ask me before you install it.
+3. Install Whisper (the faster-whisper package) in a Python virtual environment inside this folder, not on the whole computer.
+4. Check that HyperFrames runs: npx --yes hyperframes --version
+5. Create a file named EDITOR.md with these rules: never change or delete a file in Raw Footage, save every result in Exports, never cut in the middle of a word, always check the final video before you say it is done.
+6. Test each tool, then show me a small table: tool, OK or missing.</pre><button class="btn cp" type="button">Copy</button>
+      
+      
+    </section>
+
+    <section class="card" id="p2">
+      <h2><span class="dj">Prompt 2: montage</span><span class="en">Prompt 2: edit</span><span class="fr">Prompt 2 : montage</span></h2>
+      
+      <pre>Read EDITOR.md first. Take the newest video in "Raw Footage" and edit it:
+
+1. Cut the silences longer than 0.5 seconds. Keep a little air (0.1 second) before and after each sentence. Never cut a word.
+2. Write the captions with Whisper. The video is in: [YOUR LANGUAGE].
+3. Put the captions on the video: big, white with a black border, in the lower part of the screen, 2 to 4 words at a time, in sync with the voice.
+4. Save it in "Exports" as an MP4 in the same size as the original.
+5. Check the result: the length before and after, the sound, and 3 frames to see that the captions are readable. Fix what is wrong, then tell me what you did.</pre><button class="btn cp" type="button">Copy</button>
+      
+      
+    </section>
+
+    <section class="card" id="darija">
+      <h2><span class="dj">Darija</span><span class="en">Darija</span><span class="fr">Darija</span></h2>
+      <ul><li><span class="dj">F blasset [YOUR LANGUAGE] kteb: "Moroccan Darija. Write the captions in Arabic letters, and keep the English and French words in Latin letters".</span><span class="en">Instead of [YOUR LANGUAGE] write: "Moroccan Darija. Write the captions in Arabic letters, and keep the English and French words in Latin letters".</span><span class="fr">À la place de [YOUR LANGUAGE], écris : "Moroccan Darija. Write the captions in Arabic letters, and keep the English and French words in Latin letters".</span></li></ul>
+      
+      
+      
+    </section>
+
+    <section class="card" id="ndak">
+      <h2><span class="dj">3ndak</span><span class="en">Watch out for</span><span class="fr">Attention à</span></h2>
+      <ul><li><span class="dj">Khelli dima copie dyal l-video l-asliya f blassa khra.</span><span class="en">Always keep a copy of your original video somewhere else.</span><span class="fr">Garde toujours une copie de ta vidéo originale ailleurs.</span></li><li><span class="dj">Whisper y9der yghlet f chi kelmat b darija: 9ra les captions.</span><span class="en">Whisper can get some darija words wrong: read the captions.</span><span class="fr">Whisper peut se tromper sur des mots en darija : relis les sous-titres.</span></li><li><span class="dj">Ma tkheddemch l-mode "Turbo": kaykhelli l-AI ykhdem f l-PC bla ma ysewwlek.</span><span class="en">Do not use the "Turbo" mode: it lets the AI run anything on your computer without asking.</span><span class="fr">N'utilise pas le mode "Turbo" : il laisse l'IA tout lancer sur ton PC sans demander.</span></li></ul>
+      
+      
+      
+    </section>
+
+    <section class="card" id="liens">
+      <h2><span class="dj">Liens officiels</span><span class="en">Official links</span><span class="fr">Liens officiels</span></h2>
+      
+      
+      
+      <ul class="links"><li><a class="btn" href="https://antigravity.google/pricing"><span class="dj">L-prix</span><span class="en">Pricing</span><span class="fr">Tarifs</span></a></li><li><a class="btn" href="https://antigravity.google/docs/faq"><span class="dj">L-as2ila (pays, 3mer)</span><span class="en">FAQ (countries, age)</span><span class="fr">FAQ (pays, âge)</span></a></li><li><a class="btn" href="https://github.com/heygen-com/hyperframes"><span class="dj">HyperFrames</span><span class="en">HyperFrames</span><span class="fr">HyperFrames</span></a></li></ul>
+    </section>
+  <div class="unknown"><span class="dj">Jarrebnah 3la video dyal 35 seconde b compte Google AI Pro, b model li kayn 7tta f fabor (Gemini Helium): 2 d9ay9 l-installation, 8 d9ay9 l-montage. Ch7al mn video kat3tik l-quota fabor? Ma 3arfinch.</span><span class="en">We tested it on a 35-second video with a Google AI Pro account, on a model the free plan also has (Gemini Helium): 2 minutes to set up, 8 minutes to edit. We do not know how many videos the free quota covers.</span><span class="fr">Testé sur une vidéo de 35 secondes avec un compte Google AI Pro, sur un modèle aussi présent dans l'offre gratuite (Gemini Helium) : 2 minutes d'installation, 8 minutes de montage. On ne sait pas combien de vidéos couvre le quota gratuit.</span></div>
+  <div class="foot"><a class="cta" href="https://www.instagram.com/kaiz0.ai/">Follow @kaiz0.ai</a><p class="small">Vérifié sur les pages de Google le 23 décembre 2026 · T2akkedna mn les pages dyal Google nhar 23 décembre 2026 · Verified on Google's own pages on 23 December 2026</p></div>
+</div>
+<script>
+(function(){var h=document.documentElement,q=new URLSearchParams(location.search).get('lang'),hashL=(location.hash||'').replace('#','').split('&')[0],s=null;try{s=localStorage.getItem('kz-lang')}catch(e){}
+var set=function(l){if(['dj','en','fr'].indexOf(l)<0)return;h.dataset.lang=l;try{localStorage.setItem('kz-lang',l)}catch(e){}};set(hashL||q||s||'dj');
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1500)})})});
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});})();
+</script>
+</body></html>
